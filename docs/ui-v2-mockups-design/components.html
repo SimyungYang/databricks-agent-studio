@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Agent Studio 부품 시트</title>
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css" rel="stylesheet">
+<link href="tokens.css" rel="stylesheet">
+<link href="styles.css" rel="stylesheet">
+<link href="design.css" rel="stylesheet">
+<script src="icons.js"></script>
+<style>
+  body { background: var(--c-bg); }
+  .sheet { width: 1440px; padding: 36px 44px 48px; }
+  .sheet h1 { margin: 0 0 4px; font-size: 24px; font-weight: 700; color: var(--c-heading); letter-spacing: -.015em; }
+  .sheet > p { margin: 0 0 24px; color: var(--c-muted); }
+  .lbl { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--c-muted); margin: 0 0 12px; }
+  .col { display: flex; flex-direction: column; gap: 14px; }
+  .cap { font-size: 12px; color: var(--c-muted); margin: 10px 2px 0; line-height: 1.5; }
+  .g { display: grid; gap: 16px; }
+  .ic { flex: none; }
+  .ord { font-family: var(--font-mono); color: var(--c-muted); font-size: 12px; width: 14px; }
+  .ibtn { width: 26px; height: 26px; border-radius: 6px; border: 0; background: transparent; color: var(--c-muted); display: grid; place-items: center; }
+  .ibtn:hover { background: var(--c-bg-muted); }
+  .sk-auto-pill { background: var(--c-selected-bg) !important; border-color: var(--c-primary-line) !important; color: var(--c-selected-ink) !important; font-weight: 600; }
+  .skel { height: 12px; border-radius: 4px; background: var(--c-bg-muted); }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>부품 시트</h1>
+  <p>디자인 적용 목업과 같은 클래스 · 같은 토큰으로 그렸습니다. 스킬 카드는 고정 스킬과 자동 찾기 두 칸입니다.</p>
+
+  <div class="g" style="grid-template-columns: 1fr 1fr 1.1fr;">
+    <!-- 스킬 카드: 자동 찾기 켬 -->
+    <div>
+      <div class="lbl">스킬 카드 · 자동 찾기 켬</div>
+      <div class="sec open" style="margin:0">
+        <div class="sec-h"><div><div class="tt">스킬</div><div class="ss">고정 3 · 자동 찾기 켬</div></div><div class="st"><span class="badge cool">3</span><span data-i="chevron-down" data-s="16" style="color:var(--c-muted)"></span></div></div>
+        <div class="sec-b">
+          <div class="small" style="margin:10px 0 2px;color:var(--c-text-2)"><b style="color:var(--c-heading)">고정 스킬</b> — 늘 쓰는 핵심, 위에서부터 먼저</div>
+          <div class="att"><span class="ord">1</span><div><div class="an">근거 인용 답변</div><div class="ad">표준 · v4 · 품질 96점</div></div><span style="margin-left:auto;display:flex;gap:2px"><button class="ibtn" title="위로" data-i="chevron-up" data-s="15"></button><button class="ibtn" title="빼기" data-i="close" data-s="15"></button></span></div>
+          <div class="att"><span class="ord">2</span><div><div class="an">사내 규정 해석</div><div class="ad">과제 · v2 · 품질 91점</div></div><span style="margin-left:auto;display:flex;gap:2px"><button class="ibtn" title="위로" data-i="chevron-up" data-s="15"></button><button class="ibtn" title="빼기" data-i="close" data-s="15"></button></span></div>
+          <div class="att"><span class="ord">3</span><div><div class="an">휴가 일수 계산</div><div class="ad">과제 · v3 · 품질 98점</div></div><span style="margin-left:auto;display:flex;gap:2px"><button class="ibtn" title="위로" data-i="chevron-up" data-s="15"></button><button class="ibtn" title="빼기" data-i="close" data-s="15"></button></span></div>
+          <button class="add-line">스킬 더하기 — 추천 · 묶음 · 검색</button>
+          <div style="border-top:1px solid var(--c-line-soft);margin:14px -12px 0;padding:12px 12px 0">
+            <div class="between"><b style="color:var(--c-heading);font-size:13.5px">자동 찾기</b><button class="toggle on"></button></div>
+            <div class="small muted" style="margin-top:2px">고정하지 않은 스킬도 질문에 맞으면 실행 중 찾아 씁니다</div>
+            <div class="small" style="margin:10px 0 6px;color:var(--c-text-2)">찾을 범위</div>
+            <div class="chips"><button class="chip on" style="height:26px">내 과제</button><button class="chip on" style="height:26px">표준</button><button class="chip" style="height:26px">인증된 것만</button></div>
+            <div class="g" style="grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><div><div class="small" style="color:var(--c-text-2);margin-bottom:4px">위험도 상한</div><select class="select"><option>조회만</option></select></div><div><div class="small" style="color:var(--c-text-2);margin-bottom:4px">한 답에 최대</div><select class="select"><option>3</option></select></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 스킬 카드: 자동 찾기 꺼짐 + 접힘 -->
+    <div class="col">
+      <div>
+        <div class="lbl">스킬 카드 · 자동 찾기 꺼짐</div>
+        <div class="sec open" style="margin:0">
+          <div class="sec-h"><div><div class="tt">스킬</div><div class="ss">고정 2 · 자동 찾기 꺼짐</div></div><div class="st"><span class="badge cool">2</span><span data-i="chevron-down" data-s="16" style="color:var(--c-muted)"></span></div></div>
+          <div class="sec-b">
+            <div class="att"><span class="ord">1</span><div><div class="an">근거 인용 답변</div><div class="ad">표준 · v4 · 품질 96점</div></div><span style="margin-left:auto;display:flex;gap:2px"><button class="ibtn" title="위로" data-i="chevron-up" data-s="15"></button><button class="ibtn" title="빼기" data-i="close" data-s="15"></button></span></div>
+            <div class="att"><span class="ord">2</span><div><div class="an">표로 정리</div><div class="ad">표준 · v2 · 품질 95점</div></div><span style="margin-left:auto;display:flex;gap:2px"><button class="ibtn" title="위로" data-i="chevron-up" data-s="15"></button><button class="ibtn" title="빼기" data-i="close" data-s="15"></button></span></div>
+            <button class="add-line">스킬 더하기 — 추천 · 묶음 · 검색</button>
+            <div style="border-top:1px solid var(--c-line-soft);margin:14px -12px 0;padding:12px 12px 2px">
+              <div class="between"><b style="color:var(--c-heading);font-size:13.5px">자동 찾기</b><button class="toggle"></button></div>
+              <div class="small muted" style="margin-top:2px">꺼짐 — 고정 스킬만 씁니다</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="lbl">접힌 카드</div>
+        <div class="sec" style="margin:0"><div class="sec-h"><div><div class="tt">스킬</div><div class="ss">고정 3 · 자동 찾기 켬</div></div><div class="st"><span class="badge cool">3</span><span data-i="chevron-right" data-s="16" style="color:var(--c-muted)"></span></div></div></div>
+        <div class="sec" style="margin:8px 0 0"><div class="sec-h"><div><div class="tt">데이터 · 지식</div><div class="ss">사내 규정 문서 · 인사 업무 용어집</div></div><div class="st"><span class="badge cool">2</span><span data-i="chevron-right" data-s="16" style="color:var(--c-muted)"></span></div></div></div>
+      </div>
+    </div>
+
+    <!-- 미리보기: 고정 vs 자동으로 찾은 스킬 -->
+    <div>
+      <div class="lbl">미리보기 · 이번 답에서 자동으로 찾은 스킬</div>
+      <div class="card" style="padding:16px 18px">
+        <div class="msg me" style="margin-left:auto"><div class="bubble">해외 출장 일비 기준이 어떻게 되나요? 미국 3박 5일이에요.</div></div>
+        <div style="margin-top:14px;display:flex;gap:10px">
+          <span class="agent-ico sm as-initial" style="width:28px;height:28px">사</span>
+          <div style="flex:1">
+            <div class="step-line"><span class="step-pill">스킬: 근거 인용 답변</span><span class="step-pill sk-auto-pill">자동으로 찾은 스킬: 출장비 계산</span><span class="step-pill">문서 3건 찾음</span><span class="step-pill">2.4초</span></div>
+            <div class="msg bot" style="max-width:none"><div class="bubble">미국은 가 지역이라 일비는 하루 US$60 입니다. 5일 일정이면 US$300 을 받습니다.</div></div>
+            <div class="src"><span>해외출장 규정 제12조 (일비)</span><span>별표 2 지역 구분</span></div>
+            <div class="fb"><button>도움 됨</button><button>아쉬움</button><button>실행 기록 보기</button><button style="color:var(--c-link)">출장비 계산 고정하기</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="cap">고정 스킬 칩은 중립, 자동으로 찾은 스킬 칩만 블루 50 바탕 + 블루 800 글자입니다. 글자에도 "자동으로 찾은"을 밝힙니다.</div>
+    </div>
+  </div>
+
+  <div class="g" style="grid-template-columns: 1.2fr 1fr 1fr; margin-top: 22px;">
+    <div class="card pad">
+      <div class="lbl">버튼 · 입력</div>
+      <div class="row" style="flex-wrap:wrap;gap:8px">
+        <button class="btn primary"><span data-i="plus" data-s="16"></span>과제 등록</button>
+        <button class="btn">허브에서 보기</button>
+        <button class="btn ghost">새 대화</button>
+        <button class="btn" style="color:var(--c-err-ink);border-color:var(--c-err-line)">삭제</button>
+        <button class="btn ico-only" style="width:34px;padding:0;justify-content:center" title="더 보기" data-i="more" data-s="16"></button>
+        <button class="btn" disabled style="background:var(--c-disabled-bg);color:var(--c-disabled-text);opacity:1;box-shadow:none">게시 (준비 중)</button>
+      </div>
+      <div class="g" style="grid-template-columns:1fr 1fr;gap:12px;margin-top:16px">
+        <div class="field" style="margin:0"><label class="label">에이전트 이름</label><input class="input" value="출장비 정산 도우미"><div class="hint">허브에 보이는 이름입니다</div></div>
+        <div class="field" style="margin:0"><label class="label">과제</label><input class="input" style="border-color:var(--c-primary);box-shadow:var(--focus-ring)" value="인사 규정 AI"><div class="hint">포커스: 블루 테두리 + 링</div></div>
+        <div class="field" style="margin:0"><label class="label">한 답에 최대 스킬</label><input class="input" style="border-color:var(--c-err)" value="12"><div class="hint" style="color:var(--c-err-ink)">1~5 사이로 적어 주세요</div></div>
+        <div class="field" style="margin:0"><label class="label">켜기 · 고르기</label><div class="row" style="gap:14px;margin-top:6px"><button class="toggle on"></button><button class="toggle"></button><span class="sel-box on" data-i="check" data-s="11"></span><span class="sel-box"></span></div></div>
+      </div>
+    </div>
+    <div class="card pad">
+      <div class="lbl">탭 · 칩 · 배지</div>
+      <div class="tabs" style="margin-bottom:14px"><button class="tab on">구성</button><button class="tab">품질<span class="n alert">3</span></button><button class="tab">게시</button><button class="tab">공유 · 권한<span class="n">1</span></button></div>
+      <div class="chips"><button class="chip on">전체</button><button class="chip">인사</button><button class="chip">재무</button><button class="chip">영업</button></div>
+      <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:14px"><span class="badge green">게시됨</span><span class="badge amber">검토 중</span><span class="badge cool">초안</span><span class="badge blue">색인 중</span><span class="badge red">실패</span></div>
+      <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px"><span class="badge outline">노코드</span><span class="badge outline">스킬 기반</span><span class="badge outline">코드</span><span class="badge outline">복제 적재</span><span class="badge outline">실시간 조회</span></div>
+    </div>
+    <div class="card pad">
+      <div class="lbl">점검 패널</div>
+      <div class="check"><span class="ci ok" data-i="check" data-s="12"></span><div><b style="color:var(--c-heading)">지침 작성</b><div class="cd">312자 · 금지 표현 없음</div></div></div>
+      <div class="check"><span class="ci ok" data-i="check" data-s="12"></span><div><b style="color:var(--c-heading)">고정 스킬 3개 · 자동 찾기 켬</b><div class="cd">최근 미리보기에서 자동으로 1개 찾음</div></div></div>
+      <div class="check"><span class="ci warn" style="font-weight:700;font-size:12px">!</span><div style="flex:1"><b style="color:var(--c-heading)">품질 평가 실행</b><div class="cd">시험 문제 120개로 채점</div></div><a class="fix">하러 가기</a></div>
+      <div class="check"><span class="ci todo"></span><div style="flex:1"><b style="color:var(--c-heading)">게시 대상 고르기</b><div class="cd">허브 공개 그룹 · 채널</div></div><a class="fix">하러 가기</a></div>
+    </div>
+  </div>
+
+  <div class="g" style="grid-template-columns: repeat(3, 1fr); margin-top: 16px;">
+    <div class="card"><div class="empty"><div class="ico" data-i="skill" data-s="22"></div><b style="color:var(--c-heading)">아직 만든 스킬이 없습니다</b><div class="small mt8">업무 요령을 한 번 적어 두면 여러 에이전트가 같이 씁니다</div><button class="btn primary sm mt12">새 스킬</button></div></div>
+    <div class="card"><div class="empty"><div class="ico" style="color:var(--c-err);background:var(--c-err-bg)" data-i="error" data-s="22"></div><b style="color:var(--c-heading)">목록을 불러오지 못했습니다</b><div class="small mt8">잠시 뒤 다시 시도해 주세요. 계속되면 관리자에게 알려 주세요</div><button class="btn sm mt12">다시 시도</button></div></div>
+    <div class="card pad">
+      <div class="lbl">불러오는 중</div>
+      <div class="skel" style="width:46%"></div><div class="skel" style="width:82%;margin-top:10px"></div><div class="skel" style="width:64%;margin-top:10px"></div>
+      <div class="small muted" style="margin-top:16px">색인 중 62%</div><div class="progress mt8"><i style="width:62%"></i></div>
+    </div>
+  </div>
+</div>
+<script>
+const N = window.AS_ICONS;
+document.querySelectorAll('[data-i]').forEach(el => {
+  const n = el.dataset.i, s = +el.dataset.s || 16, node = N[n] || [];
+  el.insertAdjacentHTML('afterbegin', `<svg class="as-ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${s <= 14 ? 2 : 1.75}" stroke-linecap="round" stroke-linejoin="round">` +
+    node.map(([t, a]) => `<${t} ${Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(' ')}/>`).join('') + '</svg>');
+});
+</script>
+</body>
+</html>

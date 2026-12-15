@@ -1,0 +1,150 @@
+# 목업 ↔ 실제 앱 화면 짝 (T194P). run.py 가 읽음 — 트랙이 주소를 바꾸면 이 파일만 고칩니다.
+#   mock = 목업 해시 경로 (index.html?role=<role>#<mock>)
+#   app  = 앱 경로. {pj} {agent} {card} {skill} {know} {conn} 는 아래 ids 규칙으로 앱 API 에서 채움
+#   track = 화면 소유 트랙
+#   tier 1 = 왼쪽 메뉴 · 관리 콘솔 · 에이전트 · 허브 · 과제 상세 탭 / tier 2 = 나머지 상세 탭 · 만들기 화면
+#   nav: true = 왼쪽 메뉴(관리 콘솔 메뉴) 글자도 비교
+
+mockup: http://127.0.0.1:8789/ui-v2-mockups-design/index.html
+app:
+  local: {ui: http://127.0.0.1:5710, api: http://127.0.0.1:8710}      # --ui · --api 로 바꿀 수 있음
+  deployed: {ui: https://agent-studio-shell-<workspace-id>.aws.databricksapps.com,
+             api: https://agent-studio-shell-<workspace-id>.aws.databricksapps.com}
+
+# 로컬만 — 역할별 요청자 (X-E2E-As 머리글, 그룹은 tests/e2e/roles.json). null = CLI 사용자(관리자 · 여러 과제 오너).
+# 배포본은 CLI 사용자 한 명이라 세 역할 모두 같은 사람으로 봅니다.
+as:
+  member: e2e-member@example.com
+  owner: null
+  admin: null
+
+# 앱 쪽 자리 채우기 — api 목록에서 where 가 맞는 첫 행의 field (prefer 값이 있으면 그것), 없으면 default
+ids:
+  pj:    {api: /api/console/projects, where: {status: active}, prefer: zz-test, field: key, default: zz-test}
+  agent: {api: /api/builder/agents, where: {project_key: "{pj}"}, field: id, default: none}
+  card:  {api: ["/api/hub/cards", "/api/hub/cards?scope=all"], field: id, default: none}   # 공식이 없으면 과제 · 팀 게시
+  skill: {api: /api/skills, where: {scope: standard}, prefer: table-summary, field: name, default: table-summary}
+  know:  {api: /api/data/connections, where: {kind: terms}, field: id, default: none}
+  conn:  {api: /api/tools/connections, field: name, default: none}
+
+screens:
+  # ── 왼쪽 메뉴
+  - {id: home.member, role: member, mock: /home, app: "/home", track: I, nav: true, group: 왼쪽 메뉴}
+  - {id: inbox.member, role: member, mock: /inbox, app: "/inbox", track: A, group: 왼쪽 메뉴}
+  - {id: agents.member, role: member, mock: /agents, app: "/agents", track: C, group: 왼쪽 메뉴}
+  - {id: dashboard.member, role: member, mock: /dashboard/usage, app: "/dashboard/usage", track: F, group: 왼쪽 메뉴}
+  - {id: home.owner, role: owner, mock: /home, app: "/home", track: I, nav: true, group: 왼쪽 메뉴}
+  - {id: inbox.owner, role: owner, mock: /inbox, app: "/inbox", track: A, group: 왼쪽 메뉴}
+  - {id: agents.owner, role: owner, mock: /agents, app: "/agents", track: C, group: 왼쪽 메뉴}
+  - {id: dashboard.owner, role: owner, mock: /dashboard/usage, app: "/dashboard/usage", track: F, group: 왼쪽 메뉴}
+  - {id: home.admin, role: admin, mock: /home, app: "/home", track: I, nav: true, group: 왼쪽 메뉴}
+  - {id: inbox.admin, role: admin, mock: /inbox, app: "/inbox", track: A, group: 왼쪽 메뉴}
+  - {id: agents.admin, role: admin, mock: /agents, app: "/agents", track: C, group: 왼쪽 메뉴}
+  - {id: dashboard.admin, role: admin, mock: /dashboard/usage, app: "/dashboard/usage", track: F, group: 왼쪽 메뉴}
+  - {id: playground, role: member, mock: /playground, app: "/playground", track: I, group: 왼쪽 메뉴}
+  - {id: hub, role: member, mock: /hub, app: "/hub", track: D, group: 왼쪽 메뉴}
+  - {id: skills, role: owner, mock: /skills, app: "/skills", track: E, group: 왼쪽 메뉴}
+  - {id: knowledge, role: owner, mock: /knowledge, app: "/knowledge", track: G, group: 왼쪽 메뉴}
+  - {id: connections, role: owner, mock: /connections, app: "/connections", track: E, group: 왼쪽 메뉴}
+  - {id: projects, role: owner, mock: /projects, app: "/projects", track: B, group: 왼쪽 메뉴}
+  - {id: my-projects, role: owner, mock: /my-projects/overview, app: "/my-projects/overview", track: B, group: 왼쪽 메뉴}
+  - {id: my-projects.approvals, role: owner, mock: /my-projects/approvals, app: "/my-projects/approvals", track: B, group: 왼쪽 메뉴}
+  - {id: my-projects.budget, role: owner, mock: /my-projects/budget, app: "/my-projects/budget", track: B, group: 왼쪽 메뉴}
+  - {id: my-projects.members, role: owner, mock: /my-projects/members, app: "/my-projects/members", track: B, group: 왼쪽 메뉴}
+  - {id: my-projects.publish, role: owner, mock: /my-projects/publish, app: "/my-projects/publish", track: B, group: 왼쪽 메뉴}
+  - {id: menu-edit, role: owner, mock: /menu-edit, app: "/me/menu", track: A, group: 왼쪽 메뉴}
+  # ── 관리 콘솔
+  - {id: admin.overview, role: admin, mock: /admin/overview, app: "/admin/overview", track: H, nav: true, group: 관리 콘솔}
+  - {id: admin.projects, role: admin, mock: /admin/projects, app: "/admin/projects", track: B, group: 관리 콘솔}
+  - {id: admin.users, role: admin, mock: /admin/users, app: "/admin/users", track: H, group: 관리 콘솔}
+  - {id: admin.groups, role: admin, mock: /admin/groups, app: "/admin/groups", track: H, group: 관리 콘솔}
+  - {id: admin.api, role: admin, mock: /admin/api, app: "/admin/api", track: H, group: 관리 콘솔}
+  - {id: admin.models, role: admin, mock: /admin/models, app: "/admin/models", track: H, group: 관리 콘솔}
+  - {id: admin.coding, role: admin, mock: /admin/coding, app: "/admin/coding", track: H, group: 관리 콘솔}
+  - {id: admin.runtime, role: admin, mock: /admin/runtime, app: "/admin/runtime", track: H, group: 관리 콘솔}
+  - {id: admin.profiles, role: admin, mock: /admin/profiles, app: "/admin/profiles", track: H, group: 관리 콘솔}
+  - {id: admin.engines, role: admin, mock: /admin/engines, app: "/admin/engines", track: H, group: 관리 콘솔}
+  - {id: admin.channels, role: admin, mock: /admin/channels, app: "/admin/channels", track: H, group: 관리 콘솔}
+  - {id: admin.templates, role: admin, mock: /admin/templates, app: "/admin/templates", track: H, group: 관리 콘솔}
+  - {id: admin.stdskills, role: admin, mock: /admin/stdskills, app: "/admin/stdskills", track: H, group: 관리 콘솔}
+  - {id: admin.tools, role: admin, mock: /admin/tools, app: "/admin/tools", track: H, group: 관리 콘솔}
+  - {id: admin.connectors, role: admin, mock: /admin/connectors, app: "/admin/connectors", track: H, group: 관리 콘솔}
+  - {id: admin.official, role: admin, mock: /admin/official, app: "/admin/official", track: H, group: 관리 콘솔}
+  - {id: admin.assistant, role: admin, mock: /admin/assistant, app: "/admin/assistant", track: H, group: 관리 콘솔}
+  - {id: admin.policy, role: admin, mock: /admin/policy, app: "/admin/policy", track: H, group: 관리 콘솔}
+  - {id: admin.approvals, role: admin, mock: /admin/approvals, app: "/admin/approvals", track: H, group: 관리 콘솔}
+  - {id: admin.audit, role: admin, mock: /admin/audit, app: "/admin/audit", track: H, group: 관리 콘솔}
+  - {id: admin.retention, role: admin, mock: /admin/retention, app: "/admin/retention", track: H, group: 관리 콘솔}
+  - {id: admin.cost, role: admin, mock: /admin/cost, app: "/admin/cost", track: H, group: 관리 콘솔}
+  - {id: admin.dash, role: admin, mock: /admin/dash, app: "/admin/dash", track: H, group: 관리 콘솔}
+  - {id: admin.deploy, role: admin, mock: /admin/deploy, app: "/admin/deploy", track: H, group: 관리 콘솔}
+  - {id: admin.alerts, role: admin, mock: /admin/alerts, app: "/admin/alerts", track: H, group: 관리 콘솔}
+  - {id: admin.settings, role: admin, mock: /admin/settings, app: "/admin/settings", track: H, group: 관리 콘솔}
+  - {id: admin.menu, role: admin, mock: /admin/menu, app: "/admin/menu", track: H, group: 관리 콘솔}
+  - {id: admin.notice, role: admin, mock: /admin/notice, app: "/admin/notice", track: H, group: 관리 콘솔}
+  - {id: admin.previews, role: admin, mock: /admin/previews, app: "/admin/previews", track: H, group: 관리 콘솔}
+  # ── 에이전트 상세
+  - {id: agent.build, role: owner, mock: /agents/regs-hr/build, app: "/agents/{agent}/build", track: C, group: 에이전트 상세}
+  - {id: agent.flow, role: owner, mock: /agents/regs-hr/flow, app: "/agents/{agent}/flow", track: J, group: 에이전트 상세}
+  - {id: agent.quality, role: owner, mock: /agents/regs-hr/quality, app: "/agents/{agent}/quality", track: F, group: 에이전트 상세}
+  - {id: agent.publish, role: owner, mock: /agents/regs-hr/publish, app: "/agents/{agent}/publish", track: D, group: 에이전트 상세}
+  - {id: agent.activity, role: owner, mock: /agents/regs-hr/activity, app: "/agents/{agent}/activity", track: D, group: 에이전트 상세}
+  - {id: agent.access, role: owner, mock: /agents/regs-hr/access, app: "/agents/{agent}/access", track: D, group: 에이전트 상세}
+  - {id: agent.code, role: owner, mock: /agents/regs-hr/code, app: "/agents/{agent}/code", track: D, group: 에이전트 상세}
+  - {id: agent.settings, role: owner, mock: /agents/regs-hr/settings, app: "/agents/{agent}/settings", track: C, group: 에이전트 상세}
+  # ── 허브 상세
+  - {id: hub-card.about, role: member, mock: /hub/regs-hr/about, app: "/hub/{card}/about", track: D, group: 허브 상세}
+  - {id: hub-card.chat, role: member, mock: /hub/regs-hr/chat, app: "/hub/{card}/chat", track: D, group: 허브 상세}
+  - {id: hub-card.connect, role: member, mock: /hub/regs-hr/connect, app: "/hub/{card}/connect", track: D, group: 허브 상세}
+  - {id: hub-card.eval, role: member, mock: /hub/regs-hr/eval, app: "/hub/{card}/eval", track: D, group: 허브 상세}
+  - {id: hub-card.reviews, role: member, mock: /hub/regs-hr/reviews, app: "/hub/{card}/reviews", track: D, group: 허브 상세}
+  # ── 과제 상세
+  - {id: project.overview, role: owner, mock: /projects/finance-ops/overview, app: "/projects/{pj}/overview", track: B, group: 과제 상세}
+  - {id: project.agents, role: owner, mock: /projects/finance-ops/agents, app: "/projects/{pj}/agents", track: B, group: 과제 상세}
+  - {id: project.tools, role: owner, mock: /projects/finance-ops/tools, app: "/projects/{pj}/tools", track: E, group: 과제 상세}
+  - {id: project.model, role: owner, mock: /projects/finance-ops/model, app: "/projects/{pj}/model", track: B, group: 과제 상세}
+  - {id: project.members, role: owner, mock: /projects/finance-ops/members, app: "/projects/{pj}/members", track: B, group: 과제 상세}
+  - {id: project.access, role: owner, mock: /projects/finance-ops/access, app: "/projects/{pj}/access", track: B, group: 과제 상세}
+  - {id: project.quality, role: owner, mock: /projects/finance-ops/quality, app: "/projects/{pj}/quality", track: F, group: 과제 상세}
+  - {id: project.cost, role: owner, mock: /projects/finance-ops/cost, app: "/projects/{pj}/cost", track: B, group: 과제 상세}
+  - {id: project.approvals, role: owner, mock: /projects/finance-ops/approvals, app: "/projects/{pj}/approvals", track: B, group: 과제 상세}
+  - {id: project.audit, role: owner, mock: /projects/finance-ops/audit, app: "/projects/{pj}/audit", track: B, group: 과제 상세}
+  - {id: project.settings, role: owner, mock: /projects/finance-ops/settings, app: "/projects/{pj}/settings", track: B, group: 과제 상세}
+  # ── 스킬 상세
+  - {id: skill.overview, role: owner, mock: /skills/batch-extract-table/overview, app: "/skills/std/{skill}/overview", track: E, tier: 2, group: 스킬 상세}
+  - {id: skill.skillmd, role: owner, mock: /skills/batch-extract-table/skillmd, app: "/skills/std/{skill}/skillmd", track: E, tier: 2, group: 스킬 상세}
+  - {id: skill.try, role: owner, mock: /skills/batch-extract-table/try, app: "/skills/std/{skill}/try", track: E, tier: 2, group: 스킬 상세}
+  - {id: skill.test, role: owner, mock: /skills/batch-extract-table/test, app: "/skills/std/{skill}/test", track: E, tier: 2, group: 스킬 상세}
+  - {id: skill.uses, role: owner, mock: /skills/batch-extract-table/uses, app: "/skills/std/{skill}/uses", track: E, tier: 2, group: 스킬 상세}
+  - {id: skill.metrics, role: owner, mock: /skills/batch-extract-table/metrics, app: "/skills/std/{skill}/metrics", track: E, tier: 2, group: 스킬 상세}
+  - {id: skill.versions, role: owner, mock: /skills/batch-extract-table/versions, app: "/skills/std/{skill}/versions", track: E, tier: 2, group: 스킬 상세}
+  - {id: skill.connect, role: owner, mock: /skills/batch-extract-table/connect, app: "/skills/std/{skill}/connect", track: E, tier: 2, group: 스킬 상세}
+  - {id: skill.settings, role: owner, mock: /skills/batch-extract-table/settings, app: "/skills/std/{skill}/settings", track: E, tier: 2, group: 스킬 상세}
+  - {id: skill.audit, role: owner, mock: /skills/batch-extract-table/audit, app: "/skills/std/{skill}/audit", track: E, tier: 2, group: 스킬 상세}
+  # ── 지식 상세
+  - {id: knowledge-terms.overview, role: owner, mock: /knowledge/terms/overview, app: "/knowledge/{know}/overview", track: G, tier: 2, group: 지식 상세}
+  - {id: knowledge-terms.defs, role: owner, mock: /knowledge/terms/defs, app: "/knowledge/{know}/defs", track: G, tier: 2, group: 지식 상세}
+  - {id: knowledge-terms.tabledesc, role: owner, mock: /knowledge/terms/tabledesc, app: "/knowledge/{know}/tabledesc", track: G, tier: 2, group: 지식 상세}
+  - {id: knowledge-terms.metrics, role: owner, mock: /knowledge/terms/metrics, app: "/knowledge/{know}/metrics", track: G, tier: 2, group: 지식 상세}
+  - {id: knowledge-terms.review, role: owner, mock: /knowledge/terms/review, app: "/knowledge/{know}/review", track: G, tier: 2, group: 지식 상세}
+  - {id: knowledge-terms.usage, role: owner, mock: /knowledge/terms/usage, app: "/knowledge/{know}/usage", track: G, tier: 2, group: 지식 상세}
+  # ── 연결 상세
+  - {id: connection.overview, role: owner, mock: /connections/c-pub-regs/overview, app: "/connections/c/{conn}/overview", track: E, tier: 2, group: 연결 상세}
+  - {id: connection.tools, role: owner, mock: /connections/c-pub-regs/tools, app: "/connections/c/{conn}/tools", track: E, tier: 2, group: 연결 상세}
+  - {id: connection.settings, role: owner, mock: /connections/c-pub-regs/settings, app: "/connections/c/{conn}/settings", track: E, tier: 2, group: 연결 상세}
+  - {id: connection.uses, role: owner, mock: /connections/c-pub-regs/uses, app: "/connections/c/{conn}/uses", track: E, tier: 2, group: 연결 상세}
+  - {id: connection.test, role: owner, mock: /connections/c-pub-regs/test, app: "/connections/c/{conn}/test", track: E, tier: 2, group: 연결 상세}
+  - {id: connection.audit, role: owner, mock: /connections/c-pub-regs/audit, app: "/connections/c/{conn}/audit", track: E, tier: 2, group: 연결 상세}
+  # ── 대시보드 탭
+  - {id: dashboard.cost, role: owner, mock: /dashboard/cost, app: "/dashboard/cost", track: F, tier: 2, group: 대시보드 탭}
+  - {id: dashboard.quality, role: owner, mock: /dashboard/quality, app: "/dashboard/quality", track: F, tier: 2, group: 대시보드 탭}
+  # ── 만들기 · 내 설정
+  - {id: new, role: owner, mock: /new, app: "/new", track: C, tier: 2, group: 만들기 · 내 설정}
+  - {id: new.templates, role: owner, mock: /new/templates, app: "/new/templates", track: C, tier: 2, group: 만들기 · 내 설정}
+  - {id: new.build, role: owner, mock: /new/build, app: "/new/build", track: C, tier: 2, group: 만들기 · 내 설정}
+  - {id: new.code, role: owner, mock: /new/code, app: "/new/code", track: K, tier: 2, group: 만들기 · 내 설정}
+  - {id: new.team, role: owner, mock: /new/team, app: "/new/team", track: J, tier: 2, group: 만들기 · 내 설정}
+  - {id: skill-new, role: owner, mock: /skills/new, app: "/skills/new", track: E, tier: 2, group: 만들기 · 내 설정}
+  - {id: knowledge-new, role: owner, mock: /knowledge/new, app: "/knowledge/new", track: G, tier: 2, group: 만들기 · 내 설정}
+  - {id: project-new, role: owner, mock: /projects/new, app: "/projects/new", track: B, tier: 2, group: 만들기 · 내 설정}
+  - {id: me-connections, role: member, mock: /me/connections, app: "/me/accounts", track: I, tier: 2, group: 만들기 · 내 설정}

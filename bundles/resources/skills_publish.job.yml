@@ -1,0 +1,48 @@
+resources:
+  jobs:
+    skills_publish:
+      permissions:
+        - level: CAN_MANAGE_RUN   # shell app SP submits and polls runs
+          service_principal_name: ${resources.apps.shell.service_principal_client_id}
+      name: agent-studio-skills-publish
+      description: Agent Studio — publish a certified skill version as a Unity Catalog Skill (create · upload · finalize · grants · Skills MCP check)
+      max_concurrent_runs: 10
+      tags: { agent_studio: platform }
+      parameters:
+        - { name: catalog, default: "${var.catalog}" }
+        - { name: schema, default: "" }
+        - { name: name, default: "" }
+        - { name: content_hash, default: "" }
+        - { name: readers, default: "" }
+        - { name: payload_0, default: "" }
+        - { name: payload_1, default: "" }
+        - { name: payload_2, default: "" }
+        - { name: payload_3, default: "" }
+        - { name: payload_4, default: "" }
+      tasks:
+        - task_key: publish
+          environment_key: default
+          spark_python_task:
+            python_file: ../../jobs/skills_publish/main.py
+            parameters:
+              - --root=${workspace.file_path}
+              - --catalog={{job.parameters.catalog}}
+              - --schema={{job.parameters.schema}}
+              - --name={{job.parameters.name}}
+              - --content_hash={{job.parameters.content_hash}}
+              - --readers={{job.parameters.readers}}
+              - --payload_0={{job.parameters.payload_0}}
+              - --payload_1={{job.parameters.payload_1}}
+              - --payload_2={{job.parameters.payload_2}}
+              - --payload_3={{job.parameters.payload_3}}
+              - --payload_4={{job.parameters.payload_4}}
+              - --runtime_app=${var.runtime_app}
+              - --platform_schema=${var.platform_schema}
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
+            dependencies:
+              - databricks-sdk==0.174.0
+              - pyyaml
+              - requests

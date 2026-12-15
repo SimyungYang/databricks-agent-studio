@@ -1,0 +1,27 @@
+resources:
+  jobs:
+    authoring_scaffold:
+      permissions:
+        - level: CAN_MANAGE_RUN   # shell app SP submits and polls runs
+          service_principal_name: ${resources.apps.shell.service_principal_client_id}
+      name: agent-studio-authoring-scaffold
+      description: Agent Studio — Agent Bricks CLI code project (init · tools add · platform wiring) → zip · Git folder · deploy
+      max_concurrent_runs: 5
+      timeout_seconds: 3600
+      tags: { agent_studio: platform }
+      parameters:
+        - { name: plan_b64, default: "" }   # scaffold plan built by the shell (POST /api/builder/agents/scaffold)
+      tasks:
+        - task_key: scaffold
+          environment_key: agentbricks
+          spark_python_task:
+            python_file: ../../jobs/authoring_scaffold/main.py
+            parameters:
+              - --root=${workspace.file_path}
+              - --plan_b64={{job.parameters.plan_b64}}
+      environments:
+        - environment_key: agentbricks
+          spec:
+            environment_version: "4"
+            dependencies:
+              - databricks-agentbricks==0.12.0

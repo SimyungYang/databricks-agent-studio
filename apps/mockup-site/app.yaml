@@ -1,0 +1,4 @@
+# 정적 디자인 목업 서버 (T110). 리소스 · user_api_scopes 없음.
+command:
+  - python
+  - server.py

@@ -1,0 +1,61 @@
+/* v1 모듈(src/modules/*) 호환 스타일 — .legacy 안으로 한정. 목업에 같은 class 가 있는 규칙은 걷어 냄 (T194S) */
+:root {
+  --navy: var(--c-heading); --navy-2: var(--c-dark-2); --lava: var(--c-primary); --lava-2: var(--c-accent);
+  --lava-soft: var(--c-primary-soft); --lava-line: var(--c-primary-line); --oat: var(--c-bg); --oat-2: var(--c-bg-muted);
+  --line: var(--c-line); --muted: var(--c-muted); --text: var(--c-text); --ok: var(--c-ok); --warn: var(--c-warn);
+  --warn-soft: var(--c-warn-bg); --err: var(--c-err); --err-soft: var(--c-err-bg); --info-soft: var(--c-neutral-bg);
+  --radius: 10px; --font: var(--font-sans); --mono: var(--font-mono);
+}
+.legacy h1 { font-size: 22px; margin: 0 0 6px; }
+.legacy h2 { font-size: 16px; margin: 22px 0 10px; }
+.legacy h3 { font-size: 14px; margin: 0 0 6px; }
+.legacy .lead { color: var(--muted); margin: 0 0 18px; max-width: 820px; line-height: 1.55; }
+.legacy .card { padding: 16px; box-shadow: none; border-radius: var(--radius); }
+.legacy .card + .card { margin-top: 12px; }
+.legacy .grid .card + .card, .legacy .stack > .card + .card { margin-top: 0; }
+.legacy .empty { background: var(--c-surface); border: 1px dashed var(--line); border-radius: var(--radius); padding: 40px 20px; }
+.legacy .empty h3 { color: var(--text); }
+.legacy .small { font-size: 12px; }
+.legacy .row { gap: 10px; }
+label.f { display: flex; flex-direction: column; gap: 5px; font-weight: 500; font-size: 13px; }
+label.f .hint { font-weight: 400; color: var(--muted); font-size: 12px; }
+.legacy input[type=text], .legacy input:not([type]), .legacy textarea, .legacy select.in { font-family: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; background: #fff; color: var(--text); }
+.legacy textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
+.legacy input:focus, .legacy textarea:focus, .legacy select.in:focus { outline: 2px solid var(--lava-line); border-color: var(--lava-2); }
+.legacy input[readonly] { background: var(--oat); color: var(--muted); }
+.legacy .empty { text-align: center; padding: 40px 20px; color: var(--muted); background: #fff; border: 1px dashed var(--line); border-radius: var(--radius); }
+.legacy .empty h3 { color: var(--text); }
+.steps { display: flex; gap: 6px; margin: 10px 0 18px; }
+.step { flex: 1; padding: 9px 10px; border-radius: 8px; background: #fff; border: 1px solid var(--line); font-size: 12.5px; }
+.step.on { border-color: var(--lava); background: var(--lava-soft); color: var(--lava); font-weight: 600; }
+.step.done { border-color: #b4e6d2; background: #e6f7f0; color: #00744f; }
+.legacy .agent-card { display: flex; flex-direction: column; gap: 8px; cursor: pointer; text-decoration: none; transition: border-color .15s; }
+.legacy .agent-card:hover { border-color: var(--lava-line); }
+.legacy .agent-card .name { font-weight: 700; font-size: 15px; }
+.legacy .chat { display: grid; grid-template-rows: 1fr auto; height: calc(100vh - 180px); min-height: 420px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+.legacy .chat .thread { overflow: auto; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.legacy .msg { max-width: 760px; line-height: 1.6; white-space: pre-wrap; }
+.legacy .msg.user { align-self: flex-end; background: var(--navy); color: #fff; padding: 9px 13px; border-radius: 12px 12px 2px 12px; }
+.legacy .msg.bot { align-self: flex-start; background: var(--oat); padding: 11px 14px; border-radius: 12px 12px 12px 2px; border: 1px solid var(--line); }
+.legacy .msg .meta { margin-top: 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; white-space: normal; }
+.legacy .composer { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
+.legacy .composer textarea { flex: 1; min-height: 44px; height: 44px; }
+.legacy .approval { border: 1px solid #ffd98a; background: var(--warn-soft); border-radius: 10px; padding: 12px; white-space: normal; }
+.legacy .cursor { display: inline-block; width: 7px; height: 15px; background: var(--lava); vertical-align: -2px; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.specform { display: grid; grid-template-columns: 220px 1fr 300px; gap: 16px; align-items: start; }
+.secnav { position: sticky; top: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; }
+.secnav a { display: flex; justify-content: space-between; text-decoration: none; padding: 7px 9px; border-radius: 6px; font-size: 13px; }
+.secnav a.active { background: var(--lava-soft); color: var(--lava); font-weight: 600; }
+.section { scroll-margin-top: 10px; }
+.section h3 .num { color: var(--lava); font-family: var(--mono); margin-right: 6px; }
+details.adv { margin-top: 10px; }
+details.adv summary { cursor: pointer; color: var(--muted); font-size: 12.5px; }
+.slider { display: grid; grid-template-columns: 150px 1fr 70px; align-items: center; gap: 10px; font-size: 13px; }
+.slider input[type=range] { accent-color: var(--lava); }
+.changed { color: var(--lava); font-weight: 600; }
+.vpanel { position: sticky; top: 0; }
+.part .feat { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+.trace-span { display: grid; grid-template-columns: 1fr 90px 70px; gap: 8px; font-size: 12.5px; padding: 5px 8px; border-bottom: 1px solid var(--line); }
+.dialog-bg { position: fixed; inset: 0; background: rgba(27,49,57,.45); display: flex; align-items: center; justify-content: center; z-index: 10; }
+.dialog { background: #fff; border-radius: 12px; padding: 20px; width: min(640px, 94vw); max-height: 90vh; overflow: auto; }

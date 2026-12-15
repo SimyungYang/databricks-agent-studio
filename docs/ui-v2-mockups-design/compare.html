@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Agent Studio 디자인 적용 전후</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css" rel="stylesheet">
+<link href="tokens.css" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: var(--c-bg); color: var(--c-text); -webkit-font-smoothing: antialiased; }
+  .sheet { width: 1600px; padding: 32px 40px 40px; }
+  h1 { margin: 0; font-size: 24px; color: var(--c-heading); font-weight: 700; letter-spacing: -.015em; }
+  .sub { color: var(--c-muted); margin: 6px 0 22px; font-size: 14px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 26px; }
+  .shot { background: #fff; border: 1px solid var(--c-line); border-radius: 10px; overflow: hidden; }
+  .shot img { display: block; width: 100%; }
+  .cap { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--c-line-soft); font-size: 13px; font-weight: 600; color: var(--c-heading); }
+  .tag { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 4px; }
+  .b { background: var(--c-neutral-bg); color: var(--c-neutral-ink); }
+  .a { background: var(--c-info-bg); color: var(--c-info-ink); }
+  .notes { font-size: 12.5px; color: var(--c-text-2); padding: 10px 14px 12px; line-height: 1.6; border-top: 1px solid var(--c-line-soft); }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>디자인 적용 전후</h1>
+  <div class="sub">같은 화면 · 같은 문구. 바뀐 것은 색 · 로고 · 아이콘 · 부품 모양뿐입니다.</div>
+
+  <div class="pair">
+    <div class="shot"><div class="cap"><span class="tag b">전</span>과제 목록</div><img src="png/before-32-projects-list.png"><div class="notes">라바 주황 버튼 2개 · 주황 선택 메뉴 · 베이지 바탕 · 자리 표시 로고</div></div>
+    <div class="shot"><div class="cap"><span class="tag a">후</span>과제 목록</div><img src="png/32-projects-list.png"><div class="notes">주 버튼 1개(블루) · 새 에이전트는 보조 버튼 · 차가운 슬레이트 바탕 · 새 로고 · 쪽 이동은 목록 바닥 줄</div></div>
+  </div>
+  <div class="pair">
+    <div class="shot"><div class="cap"><span class="tag b">전</span>새 에이전트 · 스킬로 만들기</div><img src="png/before-11-agent-new-skill.png"><div class="notes">선택 카드 · 고른 스킬 · 링크가 모두 주황 — 무엇이 주 동작인지 흐림</div></div>
+    <div class="shot"><div class="cap"><span class="tag a">후</span>새 에이전트 · 스킬로 만들기</div><img src="png/11-agent-new-skill.png"><div class="notes">선택은 블루 50 바탕 하나로 · 행마다 "추가"는 보조 버튼 · 제목 · 카드에 아이콘 없음</div></div>
+  </div>
+  <div class="pair">
+    <div class="shot"><div class="cap"><span class="tag b">전</span>에이전트 구성</div><img src="png/before-14-agent-build.png"><div class="notes">주황 버튼 · 주황 탭 선 · 주황 점검 링크 · 주황 고리 — 강조가 화면 전체에 흩어짐</div></div>
+    <div class="shot"><div class="cap"><span class="tag a">후</span>에이전트 구성</div><img src="png/14-agent-build.png"><div class="notes">게시하기 1개만 블루 채움 · 탭 선 · 링크는 블루 · 상태는 점 + 글자 · 상세 머리에 이니셜 타일</div></div>
+  </div>
+</div>
+</body>
+</html>

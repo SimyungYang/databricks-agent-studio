@@ -1,0 +1,63 @@
+resources:
+  apps:
+    shell:
+      name: agent-studio-shell
+      description: Agent Studio — 허브 · 빌더 · 스킬 · 데이터 연결 · 콘솔 (단일 셸)
+      source_code_path: ../../apps/shell/dist_app   # scripts/build_shell.sh 결과 (정적 화면 + 서버)
+      # superset of the runtime's scopes: the forwarded user token = shell scopes ∩ runtime scopes (POC-01)
+      # 2026-12-10 사용자 승인: UC 읽기 · 연결 범위 추가 (데이터 검색 · 카탈로그 탐색 · 외부 원천)
+      user_api_scopes: [sql, genie, ai-gateway, serving.serving-endpoints, vectorsearch.vector-search-indexes, files.files, catalog.catalogs, catalog.schemas, catalog.tables, catalog.connections, mcp.functions, workspace.workspace]
+      resources:
+        - name: postgres
+          postgres:
+            branch: ${var.lakebase_branch}
+            database: ${var.lakebase_database}
+            permission: CAN_CONNECT_AND_CREATE
+        - name: sql-warehouse
+          sql_warehouse:
+            id: ${var.warehouse_id}
+            permission: CAN_USE
+        - name: job-provisioner
+          job:
+            id: ${resources.jobs.provisioner_ws.id}
+            permission: CAN_MANAGE_RUN
+        - name: job-publish
+          job:
+            id: ${resources.jobs.agent_publish.id}
+            permission: CAN_MANAGE_RUN
+        - name: job-skills-publish
+          job:
+            id: ${resources.jobs.skills_publish.id}
+            permission: CAN_MANAGE_RUN
+        - name: job-skills-test
+          job:
+            id: ${resources.jobs.skills_test.id}
+            permission: CAN_MANAGE_RUN
+        - name: job-data-genie
+          job:
+            id: ${resources.jobs.data_genie_builder.id}
+            permission: CAN_MANAGE_RUN
+        - name: job-data-ingest
+          job:
+            id: ${resources.jobs.data_rag_ingest.id}
+            permission: CAN_MANAGE_RUN
+        - name: job-data-search-eval
+          job:
+            id: ${resources.jobs.data_search_eval.id}
+            permission: CAN_MANAGE_RUN
+        - name: job-memory-purge
+          job:
+            id: ${resources.jobs.memory_purge.id}
+            permission: CAN_MANAGE_RUN
+        - name: job-quality-evaluator
+          job:
+            id: ${resources.jobs.quality_evaluator.id}
+            permission: CAN_MANAGE_RUN
+        - name: job-quality-monitor
+          job:
+            id: ${resources.jobs.quality_monitor_register.id}
+            permission: CAN_MANAGE_RUN
+        - name: job-quality-scan
+          job:
+            id: ${resources.jobs.quality_issue_scan.id}
+            permission: CAN_MANAGE_RUN

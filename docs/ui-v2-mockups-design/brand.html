@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Agent Studio CI · 색 · 아이콘 시안</title>
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css" rel="stylesheet">
+<link href="tokens.css" rel="stylesheet">
+<script src="icons.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-sans); color: var(--c-text); background: var(--c-bg); -webkit-font-smoothing: antialiased; word-break: keep-all; }
+  .sheet { width: 1440px; padding: 40px 48px 56px; }
+  .top { display: flex; align-items: flex-end; gap: 24px; margin-bottom: 28px; }
+  .top h1 { margin: 0; font-size: 26px; font-weight: 700; color: var(--c-heading); letter-spacing: -.015em; }
+  .top p { margin: 6px 0 0; color: var(--c-muted); font-size: 14px; }
+  .top .ver { margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: var(--c-muted); }
+  .grid { display: grid; gap: 16px; }
+  .card { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--radius-lg); padding: 22px 24px; box-shadow: var(--shadow); }
+  .card.navy { background: var(--c-header-bg); border-color: var(--c-header-bg); }
+  .lbl { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--c-muted); margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
+  .navy .lbl { color: #8FA4AD; }
+  h2 { font-size: 15px; font-weight: 700; color: var(--c-heading); margin: 30px 0 12px; display: flex; align-items: baseline; gap: 10px; }
+  h2 small { font-weight: 400; color: var(--c-muted); font-size: 13px; }
+  .row { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+  .cap { font-size: 11.5px; color: var(--c-muted); margin-top: 8px; font-family: var(--font-mono); }
+  .navy .cap { color: #8FA4AD; }
+  .sw { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; }
+  .chip { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--c-line-soft); background: #fff; }
+  .chip .c { height: 54px; }
+  .chip .t { padding: 7px 8px 8px; font-size: 11px; line-height: 1.35; }
+  .chip .t b { display: block; font-weight: 600; color: var(--c-heading); font-size: 11.5px; }
+  .chip .t span { font-family: var(--font-mono); color: var(--c-muted); font-size: 10.5px; }
+  .role { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 16px; }
+  .rule { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--c-line-soft); font-size: 13px; line-height: 1.55; }
+  .rule:first-of-type { border-top: 0; }
+  .rule .dot { width: 22px; height: 22px; border-radius: 6px; flex: none; margin-top: 1px; }
+  .rule b { color: var(--c-heading); font-weight: 600; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: var(--radius-md); border: 1px solid var(--c-line-strong); background: #fff; color: var(--c-heading); font: inherit; font-size: 13px; font-weight: 600; }
+  .btn.primary { background: var(--c-primary); border-color: var(--c-primary); color: #fff; }
+  .btn.ghost { border-color: transparent; color: var(--c-text-2); }
+  .btn.danger { background: #fff; color: var(--c-err-ink); border-color: var(--c-err-line); }
+  .badge { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: var(--radius-sm); font-size: 11.5px; font-weight: 600; }
+  .badge i { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+  .b-ok { background: var(--c-ok-bg); color: var(--c-ok-ink); } .b-ok i { background: var(--c-ok); }
+  .b-warn { background: var(--c-warn-bg); color: var(--c-warn-ink); } .b-warn i { background: var(--c-warn); }
+  .b-err { background: var(--c-err-bg); color: var(--c-err-ink); } .b-err i { background: var(--c-err); }
+  .b-info { background: var(--c-info-bg); color: var(--c-info-ink); } .b-info i { background: var(--c-info); }
+  .b-neu { background: var(--c-neutral-bg); color: var(--c-neutral-ink); } .b-neu i { background: var(--c-faint); }
+  .b-out { background: #fff; border: 1px solid var(--c-line); color: var(--c-text-2); }
+  .ent { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; flex: none; }
+  .ent.sm { width: 28px; height: 28px; border-radius: 7px; }
+  .kind { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  .kind b { display: block; color: var(--c-heading); font-weight: 600; }
+  .kind span { color: var(--c-muted); font-size: 11.5px; font-family: var(--font-mono); }
+  .icons { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; }
+  .ic { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px 9px; border-radius: var(--radius); color: var(--c-heading); }
+  .ic:hover { background: var(--c-bg); }
+  .ic span { font-size: 10.5px; color: var(--c-muted); font-family: var(--font-mono); text-align: center; line-height: 1.25; }
+  .ic em { font-style: normal; font-size: 11.5px; color: var(--c-text-2); font-family: var(--font-sans); }
+  .tab { display: flex; gap: 2px; border-bottom: 1px solid var(--c-line); }
+  .tab div { padding: 10px 14px 9px; font-size: 13.5px; font-weight: 500; color: var(--c-muted); border-bottom: 2px solid transparent; margin-bottom: -1px; display: flex; gap: 6px; align-items: center; }
+  .tab div.on { color: var(--c-heading); border-bottom-color: var(--c-primary); font-weight: 600; }
+  .tab .n { font-size: 11px; background: var(--c-bg-muted); color: var(--c-text-2); padding: 0 6px; border-radius: 99px; line-height: 18px; }
+  .tab .n.w { background: var(--c-warn-bg); color: var(--c-warn-ink); }
+  .nav { width: 210px; display: flex; flex-direction: column; gap: 2px; }
+  .nav div { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--radius-md); font-size: 13.5px; color: var(--c-text-2); font-weight: 500; }
+  .nav div.on { background: var(--c-selected-bg); color: var(--c-selected-ink); font-weight: 600; }
+  .tabbar { display: flex; align-items: center; gap: 8px; background: #DEE4E8; border-radius: 10px 10px 0 0; padding: 8px 10px 0; width: 260px; }
+  .tabbar .t { background: #fff; border-radius: 8px 8px 0 0; padding: 8px 12px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--c-text); width: 200px; }
+  .space { position: relative; padding: 18px; border: 1px dashed var(--c-primary-line); background: repeating-linear-gradient(45deg, #F4F8FC, #F4F8FC 6px, #fff 6px, #fff 12px); display: inline-block; border-radius: 4px; }
+  .space .m { position: absolute; font-family: var(--font-mono); font-size: 10.5px; color: var(--c-primary-ink); }
+  .dont { position: relative; width: 150px; height: 86px; border-radius: var(--radius); background: var(--c-bg); display: grid; place-items: center; border: 1px solid var(--c-line-soft); }
+  .dont::after { content: ''; position: absolute; right: 7px; top: 7px; width: 16px; height: 16px; border-radius: 50%; background: var(--c-err); -webkit-mask: none; }
+  .dont-x { position: absolute; right: 7px; top: 7px; width: 16px; height: 16px; border-radius: 50%; background: var(--c-err); color: #fff; display: grid; place-items: center; z-index: 1; }
+  .bars { display: flex; align-items: flex-end; gap: 10px; height: 92px; padding: 0 4px; border-bottom: 1px solid var(--c-chart-grid); }
+  .bars div { flex: 1; border-radius: 3px 3px 0 0; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="top">
+    <div>
+      <h1>Agent Studio — CI · 색 · 아이콘 시안</h1>
+      <p>네이비는 구조 · 브랜드, 블루는 누를 수 있는 것, 엠버는 로고 점 하나에만 씁니다.</p>
+    </div>
+    <div class="ver">design system v1 · 2026-12-10</div>
+  </div>
+
+  <!-- 1. CI -->
+  <div class="grid" style="grid-template-columns: 1.35fr 1fr 1fr;">
+    <div class="card">
+      <div class="lbl">가로 조합 · 밝은 바탕</div>
+      <img src="brand/logo-horizontal.svg" height="48" alt="">
+      <div class="lbl" style="margin-top:26px">마크 크기 (16 · 20 · 24 · 32 · 48 · 64px)</div>
+      <div class="row" style="gap:18px; align-items:flex-end">
+        <img src="brand/mark.svg" width="16"><img src="brand/mark.svg" width="20"><img src="brand/mark.svg" width="24"><img src="brand/mark.svg" width="32"><img src="brand/mark.svg" width="48"><img src="brand/mark.svg" width="64">
+      </div>
+    </div>
+    <div class="card navy">
+      <div class="lbl">가로 조합 · 어두운 바탕 (헤더)</div>
+      <img src="brand/logo-horizontal-dark.svg" height="40" alt="">
+      <div class="lbl" style="margin-top:26px">어두운 바탕 마크</div>
+      <div class="row" style="gap:18px; align-items:flex-end">
+        <img src="brand/mark-dark.svg" width="16"><img src="brand/mark-dark.svg" width="24"><img src="brand/mark-dark.svg" width="32"><img src="brand/mark-dark.svg" width="48">
+      </div>
+    </div>
+    <div class="card">
+      <div class="lbl">세로 조합 · 앱 아이콘 · 파비콘</div>
+      <div class="row" style="gap:26px; align-items:center">
+        <img src="brand/logo-vertical.svg" height="104" alt="">
+        <img src="brand/app-icon.svg" width="88" style="border-radius:20px; box-shadow: 0 6px 18px rgba(16,34,42,.18)" alt="">
+      </div>
+      <div class="tabbar" style="margin-top:18px"><div class="t"><img src="brand/favicon.svg" width="16"> Agent Studio · 홈</div></div>
+    </div>
+  </div>
+
+  <div class="grid" style="grid-template-columns: 1.35fr 2fr; margin-top:16px">
+    <div class="card">
+      <div class="lbl">마크의 뜻</div>
+      <div class="row" style="gap:20px; align-items:center; flex-wrap:nowrap">
+        <img src="brand/mark.svg" width="88">
+        <div style="font-size:13px; line-height:1.65; color:var(--c-text-2)">
+          <b style="color:var(--c-heading)">열린 A + 꼭대기의 점</b><br>
+          점은 에이전트, 두 다리는 지식 · 도구로 이어지는 연결, 가로대는 모두가 함께 쓰는 플랫폼입니다.
+          16px 에서도 A 와 점이 읽히도록 선을 굵게(32 격자에 3.4) 잡았습니다.
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="lbl">여백 · 최소 크기 · 금지 예</div>
+      <div class="row" style="gap:26px; align-items:center; flex-wrap:nowrap">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div class="space"><img src="brand/logo-horizontal.svg" height="32" style="display:block"></div><span class="cap" style="margin:0">사방 여백 = 마크 높이의 ½</span></div>
+        <div style="font-size:12.5px; color:var(--c-text-2); line-height:1.6">최소 크기<br><b style="color:var(--c-heading)">마크 16px · 가로 조합 높이 20px</b></div>
+        <div class="dont"><span class="dont-x"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><img src="brand/mark.svg" width="40" style="transform: rotate(12deg)"></div>
+        <div class="dont"><span class="dont-x"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><svg width="40" height="40" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#FF3621"/><path d="M8 24.5 13.4 13.8M18.6 13.8 24 24.5M12.2 19.8h7.6" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="16" cy="9" r="3.3" fill="#1B3139"/></svg></div>
+        <div class="dont" style="background:#5E717C"><span class="dont-x"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><img src="brand/mark.svg" width="40"></div>
+      </div>
+      <div class="cap" style="font-family:var(--font-sans)">금지: 돌리기 · 색 바꾸기(엠버 타일) · 대비 낮은 바탕 위에 놓기 · 늘리기 · 그림자 · Databricks 로고와 나란히 붙이기</div>
+    </div>
+  </div>
+
+  <!-- 2. 색 -->
+  <h2>색 역할 <small>중립색이 화면의 90%, 블루는 동작, 엠버는 로고 점</small></h2>
+  <div class="role">
+    <div class="card">
+      <div class="lbl">세 가지 역할</div>
+      <div class="rule"><span class="dot" style="background:#1B3139"></span><div><b>네이비 · 구조</b> — 헤더, 제목, 선택된 칩, 토스트. 브랜드의 바탕색</div></div>
+      <div class="rule"><span class="dot" style="background:#2272B4"></span><div><b>블루 · 동작</b> — 주 버튼(화면당 1개), 링크, 선택된 메뉴, 포커스. "누를 수 있다"는 신호</div></div>
+      <div class="rule"><span class="dot" style="background:#FF3621"></span><div><b>엠버 · 브랜드 표식</b> — 로고의 점 하나. 버튼 · 배지 · 선택 상태에는 쓰지 않음</div></div>
+    </div>
+    <div class="card">
+      <div class="lbl">버튼 · 탭 · 메뉴 (아이콘은 주 동작 1개 · 아이콘만 있는 버튼 · 메뉴에만)</div>
+      <div class="row" style="gap:8px">
+        <span class="btn primary" id="b1"></span><span class="btn" id="b2"></span><span class="btn ghost" id="b3"></span><span class="btn danger" id="b4"></span>
+      </div>
+      <div class="tab" style="margin-top:18px"><div class="on">구성</div><div>품질 <span class="n w">3</span></div><div>게시</div><div>운영 현황</div><div>공유 · 권한 <span class="n">1</span></div></div>
+      <div class="nav" id="nav" style="margin-top:14px"></div>
+    </div>
+    <div class="card">
+      <div class="lbl">상태 배지 (점 + 글자, 색만으로 구분하지 않음)</div>
+      <div class="row" style="gap:8px">
+        <span class="badge b-ok"><i></i>게시됨</span><span class="badge b-warn"><i></i>검토 중</span><span class="badge b-neu"><i></i>초안</span><span class="badge b-info"><i></i>색인 중</span><span class="badge b-err"><i></i>실패</span>
+      </div>
+      <div class="lbl" style="margin-top:20px">방식 · 종류 표시 (중립 외곽선)</div>
+      <div class="row" style="gap:8px" id="modes"></div>
+      <div class="lbl" style="margin-top:20px">그래프 색</div>
+      <div class="bars">
+        <div style="height:62%;background:var(--c-chart-1)"></div><div style="height:80%;background:var(--c-chart-2)"></div><div style="height:46%;background:var(--c-chart-3)"></div>
+        <div style="height:70%;background:var(--c-chart-4)"></div><div style="height:38%;background:var(--c-chart-5)"></div><div style="height:55%;background:var(--c-chart-6)"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="lbl">팔레트</div>
+    <div class="sw" id="sw"></div>
+  </div>
+
+  <div class="grid" style="grid-template-columns: 1fr 1.6fr; margin-top:16px">
+    <div class="card">
+      <div class="lbl">대상 구분 색 (채도 낮게 · 그래프 · 필터 · 범례용)</div>
+      <div class="grid" style="grid-template-columns: 1fr 1fr; gap:14px" id="kinds"></div>
+    </div>
+    <div class="card">
+      <div class="lbl">아바타 — 이모지 대신 중립 이니셜 타일. 상세 머리 · 허브 카드에만, 목록 행에는 없음</div>
+      <div class="row" style="gap:14px" id="avatars"></div>
+    </div>
+  </div>
+
+  <!-- 3. 아이콘 -->
+  <h2>아이콘 <small>꼭 필요할 때만 — 메뉴 · 헤더 도구 · 아이콘만 있는 버튼 · 상태 표시. lucide 한 계열 · 선 1.75 · 이모지 금지</small></h2>
+  <div class="card"><div class="icons" id="icons"></div></div>
+</div>
+<script>
+const N = window.AS_ICONS;
+const ico = (n, s = 18, sw = 1.75, c = 'currentColor') => {
+  const node = N[n] || N.more; if (s <= 14) sw = Math.max(sw, 2);
+  return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">` +
+    node.map(([t, a]) => `<${t} ${Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(' ')}/>`).join('') + '</svg>';
+};
+document.getElementById('b1').innerHTML = ico('publish', 16) + '게시하기';
+document.getElementById('b2').innerHTML = '허브에서 보기';
+document.getElementById('b3').innerHTML = '새 대화';
+document.getElementById('b4').innerHTML = '삭제'; document.getElementById('b4').insertAdjacentHTML('afterend', `<span class="btn" style="width:34px;padding:0;justify-content:center" title="더 보기">${ico('more', 16)}</span>`);
+document.getElementById('nav').innerHTML = [['home', '홈'], ['agent', '에이전트', 1], ['skill', '스킬']].map(([i, t, on]) => `<div class="${on ? 'on' : ''}">${ico(i, 18)}${t}</div>`).join('');
+document.getElementById('modes').innerHTML = [['wand', '노코드'], ['skill', '스킬 기반'], ['code', '코드'], ['globe', '외부 A2A']].map(([i, t]) => `<span class="badge b-out">${t}</span>`).join('');
+const pal = [
+  ['#1B3139', '네이비 800', '헤더 · 제목'], ['#2B4651', '네이비 700', '어두운 보조'], ['#3E505A', '슬레이트 600', '보조 글자'], ['#536570', '슬레이트 500', '흐린 글자'],
+  ['#8C9BA5', '슬레이트 400', '장식 · 비활성'], ['#BCC7CE', '슬레이트 300', '진한 선'], ['#DDE3E7', '슬레이트 200', '기본 선'], ['#EDF1F3', '슬레이트 100', '흐린 바탕'],
+  ['#F5F7F8', '슬레이트 50', '앱 바탕'], ['#2272B4', '블루 600', '주 동작'], ['#EAF2FA', '블루 50', '선택 바탕'], ['#FF3621', '엠버', '로고 점 전용'],
+];
+document.getElementById('sw').innerHTML = pal.map(([c, n, u]) => `<div class="chip"><div class="c" style="background:${c}"></div><div class="t"><b>${n}</b>${u}<br><span>${c}</span></div></div>`).join('');
+const kinds = [['agent', '에이전트', 'agent'], ['skill', '스킬', 'skill'], ['knowledge', '데이터 · 지식', 'knowledge'], ['project', '과제', 'project'], ['tool', '도구', 'tool'], ['subagent', '협업 에이전트', 'agent']];
+document.getElementById('kinds').innerHTML = kinds.slice(0,5).map(([i, t, k]) => `<div class="kind"><span class="badge" style="background:var(--c-kind-${k}-bg);color:var(--c-kind-${k});height:24px;padding:0 10px">${t}</span><span>--c-kind-${k}</span></div>`).join('');
+const av = [['사내 규정 비서', 48, '상세 머리'], ['휴가 신청 도우미', 40, '허브 카드'], ['예약 데이터 비서', 40, '허브 카드'], ['영업 실적 분석가', 32, '대화 · 작은 자리'], ['Salesforce', 32, '외부 원천 (모노그램)']];
+document.getElementById('avatars').innerHTML = av.map(([t, s, u]) => { const ini = t === 'Salesforce' ? 'Sa' : Array.from(t)[0]; return `<div style="display:flex;flex-direction:column;align-items:center;gap:8px;width:118px"><span class="ent" style="width:${s}px;height:${s}px;border-radius:${Math.round(s/4)}px;background:var(--avatar-bg);border:1px solid var(--avatar-line);color:var(--avatar-fg);font-weight:600;font-size:${Math.round(s*0.4)}px">${ini}</span><span style="font-size:12px;color:var(--c-heading);font-weight:600">${t}</span><span style="font-size:11px;color:var(--c-muted)">${u} · ${s}px</span></div>`; }).join('') +
+  `<div style="flex:1;min-width:220px;font-size:12.5px;line-height:1.7;color:var(--c-text-2);border-left:1px solid var(--c-line-soft);padding-left:18px">글자: 이름 첫 글자 1자 (영문 원천은 2자)<br>바탕: <span style="font-family:var(--font-mono)">--avatar-bg</span> · 글자: <span style="font-family:var(--font-mono)">--avatar-fg</span><br>모서리: 크기의 ¼ · 사진 · 이모지 · 상표 로고 쓰지 않음</div>`;
+const show = [['home', '홈'], ['hub', '허브'], ['agent', '에이전트'], ['skill', '스킬'], ['knowledge', '데이터 · 지식'], ['project', '과제'], ['admin', '관리'], ['inbox', '할 일함'],
+  ['instructions', '지침'], ['tool', '도구'], ['subagent', '협업 에이전트'], ['memory', '기억'], ['shield', '안전'], ['model', '모델'], ['quality', '품질'], ['publish', '게시'],
+  ['doc', '문서'], ['table', '표'], ['term', '업무 용어'], ['connector', '외부 원천'], ['pin', '고정 스킬'], ['auto-find', '자동 찾기'], ['test', '시험'], ['trace', '실행 기록'],
+  ['success', '성공'], ['alert', '주의'], ['error', '실패'], ['info', '안내'], ['pending', '대기'], ['loading', '진행 중'], ['lock', '잠김'], ['approval', '승인'],
+  ['plus', '만들기'], ['edit', '고치기'], ['copy', '복사'], ['trash', '삭제'], ['wand', 'AI 다듬기'], ['send', '보내기'], ['refresh', '새로'], ['more', '더 보기']];
+document.getElementById('icons').innerHTML = show.map(([n, t]) => `<div class="ic">${ico(n, 22)}<em>${t}</em><span>${n}</span></div>`).join('');
+</script>
+</body>
+</html>

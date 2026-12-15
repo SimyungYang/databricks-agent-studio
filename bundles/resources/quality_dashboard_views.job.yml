@@ -1,0 +1,35 @@
+resources:
+  jobs:
+    quality_dashboard_views:
+      # 현황 대시보드 동적 뷰 4개 (docs/impl-v3-f.md 1장). 뷰 소유자 = 실행 신원 → run_as 셸 SP (리드 승인 필요:
+      # 셸 SP 에 system.ai_gateway · system.billing SELECT, agt_* 트레이스 표 SELECT, 플랫폼 스키마 CREATE TABLE)
+      permissions:
+        - level: CAN_MANAGE_RUN   # shell app SP re-runs it after a publish (new agent → new trace table in the UNION)
+          service_principal_name: ${resources.apps.shell.service_principal_client_id}
+      name: agent-studio-quality-dashboard-views
+      description: Agent Studio — 현황 대시보드 동적 뷰 (사용량 · 비용 · 트레이스 · 판정), 보는 사람의 과제만
+      max_concurrent_runs: 1
+      tags: { agent_studio: platform }
+      run_as:
+        service_principal_name: ${var.shell_sp}
+      schedule:                    # 새로 게시된 에이전트의 트레이스 표를 하루 한 번 UNION 에 넣음
+        quartz_cron_expression: "0 30 6 * * ?"
+        timezone_id: Asia/Seoul
+        pause_status: UNPAUSED
+      parameters:
+        - { name: schema, default: "${var.platform_schema}" }
+      tasks:
+        - task_key: views
+          environment_key: default
+          spark_python_task:
+            python_file: ../../jobs/quality_dashboard_views/main.py
+            parameters:
+              - --catalog=${var.catalog}
+              - --schema={{job.parameters.schema}}
+              - --warehouse_id=${var.warehouse_id}
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
+            dependencies:
+              - databricks-sdk==0.174.0

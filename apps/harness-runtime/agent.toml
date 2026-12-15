@@ -1,0 +1,25 @@
+schema_version = 1
+
+# Agent Studio shared harness runtime (rt-std-a). One app serves many Agent Specs (input.agent_ref).
+# Tools below are the *standard user-auth tools* the runtime may bind; each Spec selects a subset.
+# They make deploy request the matching user scopes and turn on request-user auth for every call.
+[agent]
+framework = "langgraph"
+server = "agentbricks"
+deployment_name = "agent-studio-rt"
+
+[session_store]
+name = "agent-studio-rt-sessions"
+
+[tracing]
+# fallback experiment only — every studio turn opens its root span on the agent's own experiment
+experiment_name = "/Shared/agent-studio/runtime/agent-studio-rt"
+
+[[tools]]
+id = "genie_one"
+auth = "user"
+source = { kind = "mcp", service = "system.ai.genie_one_mcp" }
+
+[auth.user]
+required = true
+additional_api_scopes = ["ai-gateway", "genie", "sql", "serving.serving-endpoints", "vectorsearch.vector-search-indexes", "mcp.functions"]

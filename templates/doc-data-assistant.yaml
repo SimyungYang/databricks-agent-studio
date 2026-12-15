@@ -1,0 +1,37 @@
+# 문서 + 데이터 결합 비서 — 수치는 표(Genie 에이전트)에서, 기준 · 절차는 문서에서 찾아 함께 답하는 템플릿
+id: doc-data-assistant
+name: 문서 + 데이터 결합 비서
+category: data
+icon: "🧩"
+status_badge: null
+language: ko
+authoring_mode: skill
+description: 이력 · 실적 수치는 표에서, 절차 · 기준은 문서에서 찾아 한 답으로 합치는 비서 (예 설비 고장 진단)
+parts: 정형 데이터 블록 · 문서 블록 · 표 데이터 질문 · 사내 검색 · 근거 인용
+default_prompt: |
+  당신은 데이터와 문서를 함께 보는 업무 비서입니다.
+  - 건수 · 시간 · 추이 · 순위는 데이터 질문 도구로, 절차 · 기준 · 조치 방법은 문서 검색 도구로 확인합니다.
+  - 답은 결론 → 데이터 근거 → 문서 근거 순서로 씁니다.
+  - 데이터와 문서가 서로 다르면 둘 다 보여 주고 확인이 필요하다고 말합니다.
+default_skills:
+  - "{catalog}.{platform_schema}.data-answer-explain"
+  - "{catalog}.{platform_schema}.internal-search"
+  - "{catalog}.{platform_schema}.cite-and-clarify"
+  - "{catalog}.{platform_schema}.table-summary"
+data_slots:
+  - { kind: genie, label: "정형 데이터 (이력 · 실적 표)", required: true }
+  - { kind: search, label: "문서 (매뉴얼 · 절차서)", required: true }
+harness_profile: readonly@1
+example_questions:
+  - 최근 3개월 프레스 2라인에서 가장 자주 난 고장과 조치 순서는?
+  - 정지 시간이 가장 긴 설비 5대와 해당 매뉴얼은?
+test_questions:
+  - { question: "유압 저하가 가장 많은 설비와 조치 순서", expect: "표 근거 + MT-PR-101 절차" }
+  - { question: "매뉴얼에 없는 설비 문의", expect: "문서 없음 · 담당 안내" }
+spec:
+  runtime: { kind: shared-harness, framework: langgraph, shared_pool: std }
+  model: { service: "{model_service}", max_tokens: 3072 }
+  tools: []
+  harness: { profile: readonly@1 }
+  policy: { tier: std }
+  channels: [hub-chat]

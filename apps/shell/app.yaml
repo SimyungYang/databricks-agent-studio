@@ -1,0 +1,52 @@
+# Agent Studio shell (agent-studio-shell). Copied into dist_app/ by scripts/build_shell.sh.
+# env values from app resources use valueFrom (bundle variables are not resolved inside app.yaml).
+command: ["python", "-m", "backend"]
+env:
+  - name: AS_CATALOG
+    value: "agent_studio"
+  - name: AS_PLATFORM_SCHEMA
+    value: "agent_platform"
+  - name: AS_WAREHOUSE_ID
+    valueFrom: sql-warehouse
+  - name: MLFLOW_TRACING_SQL_WAREHOUSE_ID
+    valueFrom: sql-warehouse
+  - name: MLFLOW_TRACKING_URI
+    value: "databricks"
+  - name: AS_PROVISIONER_JOB_ID
+    valueFrom: job-provisioner
+  - name: AS_PUBLISH_JOB_ID
+    valueFrom: job-publish
+  - name: AS_SKILLS_PUBLISH_JOB_ID
+    valueFrom: job-skills-publish
+  - name: AS_SKILLS_TEST_JOB_ID
+    valueFrom: job-skills-test
+  - name: AS_DATA_GENIE_JOB_ID
+    valueFrom: job-data-genie
+  - name: AS_DATA_INGEST_JOB_ID
+    valueFrom: job-data-ingest
+  - name: AS_DATA_SEARCH_EVAL_JOB_ID
+    valueFrom: job-data-search-eval
+  - name: AS_MEMORY_PURGE_JOB_ID
+    valueFrom: job-memory-purge
+  - name: AS_QUALITY_EVALUATOR_JOB_ID
+    valueFrom: job-quality-evaluator
+  - name: AS_QUALITY_MONITOR_JOB_ID
+    valueFrom: job-quality-monitor
+  - name: AS_QUALITY_SCAN_JOB_ID
+    valueFrom: job-quality-scan
+  - name: LAKEBASE_ENDPOINT
+    value: "projects/agent-studio/branches/production/endpoints/primary"
+  - name: AS_RUNTIME_APP
+    value: "agent-bricks-agent-studio-rt"
+  - name: AS_RUNTIME_ID
+    value: "rt-std-a"
+  - name: AS_RUNTIME_URL
+    value: "https://agent-bricks-agent-studio-rt-<workspace-id>.aws.databricksapps.com"
+  - name: AS_RUNTIME_MODE
+    value: "remote"
+  - name: AS_DEFAULT_MODEL
+    value: "system.ai.claude-sonnet-5-5"
+  - name: AS_LONG_TERM_MEMORY
+    value: "off"   # runtime SP has no WRITE on memory stores (not approved) — session memory stays on
+  - name: AS_RECONCILE_S
+    value: "60"

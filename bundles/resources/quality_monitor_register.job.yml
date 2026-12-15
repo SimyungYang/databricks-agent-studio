@@ -1,0 +1,38 @@
+resources:
+  jobs:
+    quality_monitor_register:
+      permissions:
+        - level: CAN_MANAGE_RUN   # shell app SP submits and polls runs
+          service_principal_name: ${resources.apps.shell.service_principal_client_id}
+      name: agent-studio-quality-monitor-register
+      # run_as platform SP (main decision): needs the deployer to hold servicePrincipal.user on the shell SP —
+      # pending approval, so the job still runs as the deployer. To enable, uncomment after the role grant:
+      # run_as:
+      #   service_principal_name: ${var.shell_sp}   # literal: app ↔ job reference in run_as is a cycle
+      description: Agent Studio — production monitoring of an agent experiment (register · start · update · stop · delete · backfill scorers)
+      max_concurrent_runs: 5
+      tags: { agent_studio: platform }
+      parameters:
+        - { name: experiment_id, default: "" }
+        - { name: actions_b64, default: "" }
+        - { name: warehouse_id, default: "${var.warehouse_id}" }
+        - { name: judge_model, default: "databricks:/databricks-claude-sonnet-5-5" }
+      tasks:
+        - task_key: register
+          environment_key: default
+          spark_python_task:
+            python_file: ../../jobs/quality_monitor_register/main.py
+            parameters:
+              - --root=${workspace.file_path}
+              - --experiment_id={{job.parameters.experiment_id}}
+              - --actions_b64={{job.parameters.actions_b64}}
+              - --warehouse_id={{job.parameters.warehouse_id}}
+              - --judge_model={{job.parameters.judge_model}}
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
+            dependencies:
+              - databricks-sdk==0.174.0
+              - mlflow[databricks]==3.18.1
+              - databricks-agents==1.13.0

@@ -1,0 +1,37 @@
+resources:
+  jobs:
+    skills_test:
+      permissions:
+        - level: CAN_MANAGE_RUN   # shell app SP submits and polls runs
+          service_principal_name: ${resources.apps.shell.service_principal_client_id}
+      name: agent-studio-skills-test
+      description: Agent Studio — skill trigger test (should / should-not call) + with / without comparison on the project model service
+      max_concurrent_runs: 10
+      tags: { agent_studio: platform }
+      parameters:
+        - { name: model, default: "${var.default_model}" }
+        - { name: payload_0, default: "" }
+        - { name: payload_1, default: "" }
+        - { name: payload_2, default: "" }
+        - { name: payload_3, default: "" }
+        - { name: payload_4, default: "" }
+      tasks:
+        - task_key: test
+          environment_key: default
+          spark_python_task:
+            python_file: ../../jobs/skills_test/main.py
+            parameters:
+              - --root=${workspace.file_path}
+              - --model={{job.parameters.model}}
+              - --payload_0={{job.parameters.payload_0}}
+              - --payload_1={{job.parameters.payload_1}}
+              - --payload_2={{job.parameters.payload_2}}
+              - --payload_3={{job.parameters.payload_3}}
+              - --payload_4={{job.parameters.payload_4}}
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
+            dependencies:
+              - databricks-sdk==0.174.0
+              - requests

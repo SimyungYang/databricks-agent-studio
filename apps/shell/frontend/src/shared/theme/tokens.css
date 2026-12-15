@@ -1,0 +1,159 @@
+/* Agent Studio design tokens — 원본 명세: docs/design-system.md
+   화면 · 부품은 이 변수만 참조한다. 이 파일만 바꾸면 셸 전체의 색 · 글꼴 · 간격이 바뀐다.
+   기존 변수 이름은 모두 유지(구현 담당 계약). 새 변수는 "추가" 표시 아래에 있다.
+
+   색 역할 3가지
+   - 네이비(구조 · 브랜드)  : 헤더 · 제목 · 선택된 칩 · 토스트
+   - 블루(동작 · 선택)      : 주 버튼 · 링크 · 선택 상태 · 포커스 — "누를 수 있는 것"
+   - 엠버(브랜드 표식 전용)  : 로고 점 하나. 버튼 · 배지 · 선택 상태에 쓰지 않는다 */
+
+:root {
+  /* ---------- 글꼴 ---------- */
+  --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-num: var(--font-sans);                       /* 추가: 숫자는 본문 글꼴 + 고정폭 숫자(tnum) */
+  --fs-2xs: 11px; --fs-xs: 12px; --fs-sm: 12.5px; --fs-md: 13px; --fs-base: 14px;
+  --fs-lg: 15px; --fs-xl: 18px; --fs-2xl: 22px;
+  --fs-3xl: 28px;                                     /* 추가: 핵심 수치(KPI) */
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 600; --fw-heavy: 700;
+  --lh-tight: 1.35; --lh-base: 1.55; --lh-loose: 1.7;
+  --ls-tight: -0.01em;                                /* 추가: 제목 자간 */
+
+  /* ---------- 간격 · 모서리 · 그림자 (4/8 체계) ---------- */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px;
+  --sp-10: 40px; --sp-12: 48px;                       /* 추가 */
+  --radius-sm: 4px; --radius-md: 6px; --radius: 8px; --radius-lg: 10px; --radius-xl: 12px; --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(16, 34, 42, .05);
+  --shadow: 0 1px 2px rgba(16, 34, 42, .04), 0 1px 3px rgba(16, 34, 42, .04);
+  --shadow-hover: 0 4px 14px rgba(16, 34, 42, .08);
+  --shadow-lg: 0 16px 40px rgba(16, 34, 42, .16), 0 2px 6px rgba(16, 34, 42, .06);
+  --focus-ring: 0 0 0 3px rgba(34, 114, 180, .28);
+
+  /* ---------- 바탕 · 선 · 글자 ---------- */
+  --c-bg: #F5F7F8; --c-bg-muted: #EDF1F3;
+  --c-surface: #FFFFFF; --c-surface-2: #FAFBFC;
+  --c-line: #DDE3E7; --c-line-soft: #E9EDF0;
+  --c-line-strong: #BCC7CE;
+  --c-line-control: #8696A0;                          /* 추가: 체크박스 · 토글 테두리 (3:1) */
+  --c-text: #22313A; --c-text-2: #3E505A; --c-heading: #1B3139; --c-muted: #536570; --c-faint: #627480;
+  --c-disabled-bg: #EDF1F3; --c-disabled-text: #8C9BA5; /* 추가 — 비활성은 대비 기준 예외 */
+  --c-decor: #8C9BA5;                                 /* 추가: 장식선 · 아이콘 보조 (글자에 쓰지 않음) */
+
+  /* ---------- 주 동작 (블루) ---------- */
+  --c-primary: #2272B4; --c-primary-hover: #1B5F98; --c-primary-soft: #EAF2FA; --c-primary-line: #B9D3EA;
+  --c-primary-ink: #1A5A8F; --c-on-primary: #FFFFFF; --c-accent: #2272B4;
+  --c-link: #2272B4;                                  /* 추가 */
+  --c-selected-bg: #EAF2FA; --c-selected-ink: #164E7D; /* 추가: 선택된 행 · 메뉴 */
+
+  /* ---------- 네이비 (헤더 · 구조) ---------- */
+  --c-header-bg: #1B3139; --c-header-text: #FFFFFF; --c-header-dim: #B3C2C9;
+  --c-header-field: rgba(255, 255, 255, .08); --c-header-field-line: rgba(255, 255, 255, .14);
+  --c-dark: #1B3139; --c-dark-2: #2B4651; --c-on-dark: #FFFFFF;
+
+  /* ---------- 브랜드 (추가) ---------- */
+  --c-brand-navy: #1B3139; --c-brand-ember: #FF3621;
+  --c-brand-tile: #FFFFFF; --c-brand-glyph: #1B3139;   /* 헤더(어두운 바탕) 위 로고 */
+  --c-brand-word: #FFFFFF; --c-brand-word-2: #A9BAC2;
+
+  /* ---------- 의미 색 ---------- */
+  --c-ok: #1A7F56; --c-ok-bg: #E7F5EE; --c-ok-ink: #13704B;
+  --c-ok-line: #B5DFC9;                               /* 추가 */
+  --c-warn: #B86E00; --c-warn-bg: #FFF4E0; --c-warn-line: #F2D29B; --c-warn-ink: #8A5100;
+  --c-err: #C0262D; --c-err-bg: #FDEDEE; --c-err-line: #F4C5C8;
+  --c-err-ink: #A11D24;                               /* 추가 */
+  --c-info: #2272B4; --c-info-bg: #EAF2FA;
+  --c-info-ink: #1A5A8F; --c-info-line: #B9D3EA;      /* 추가 */
+  --c-neutral-bg: #EDF1F3; --c-neutral-ink: #34474F;
+  --c-rating: #C98A1A;
+
+  /* ---------- 대상 구분 색 (추가 · 채도 낮게) ---------- */
+  --c-kind-agent: #3D4F8F;     --c-kind-agent-bg: #EDF0F8;
+  --c-kind-skill: #6E5294;     --c-kind-skill-bg: #F3EFF8;
+  --c-kind-knowledge: #1F6B6D; --c-kind-knowledge-bg: #E7F3F3;
+  --c-kind-project: #7E5D22;   --c-kind-project-bg: #F6F1E6;
+  --c-kind-tool: #4F626D;      --c-kind-tool-bg: #EEF2F4;
+
+  /* ---------- 그래프 색 (추가) ---------- */
+  --c-chart-1: #2272B4; --c-chart-2: #23787A; --c-chart-3: #7C5A9E;
+  --c-chart-4: #C08A2E; --c-chart-5: #647782; --c-chart-6: #B8533F;
+  --c-chart-grid: #E9EDF0; --c-chart-axis: #8C9BA5;
+  --c-chart-seq-1: #DCEAF6; --c-chart-seq-2: #A9CBE7; --c-chart-seq-3: #6FA6D3; --c-chart-seq-4: #2272B4; --c-chart-seq-5: #164E7D;
+
+  /* ---------- 홈 상단 ---------- */
+  --c-hero-from: #1B3139; --c-hero-mid: #1F3943; --c-hero-to: #223F4B; --c-hero-glow: rgba(34, 114, 180, .22);
+  --c-hero-text-dim: #B3C2C9;
+
+  /* ---------- 대상 아바타 (EntityAvatar 가 seed 로 고름) ---------- */
+  --avatar-1: #E8EEF6; --avatar-2: #E4F2F1; --avatar-3: #EAF2E8; --avatar-4: #F7F0E1;
+  --avatar-5: #F7ECE8; --avatar-6: #F2EDF7; --avatar-7: #ECEEF8; --avatar-8: #EBEFF2;
+  --avatar-ink: #34474F;
+  /* 추가: 기본 아바타 = 중립 이니셜 타일 (상세 머리 · 허브 카드에만 표시) */
+  --avatar-bg: #EDF1F3; --avatar-fg: #1B3139; --avatar-line: #DDE3E7;
+  /* 추가: 칸마다 짝이 되는 아이콘 색 (대비 4.5:1 이상) */
+  --avatar-1-fg: #3E5F8A; --avatar-2-fg: #24706E; --avatar-3-fg: #4A6E45; --avatar-4-fg: #86642A;
+  --avatar-5-fg: #995244; --avatar-6-fg: #6E5294; --avatar-7-fg: #4A57A0; --avatar-8-fg: #4F626D;
+
+  /* ---------- 아이콘 (추가) ---------- */
+  --icon-stroke: 1.75; --icon-sm: 14px; --icon-md: 16px; --icon-lg: 20px;
+
+  /* ---------- 배치 ---------- */
+  --layout-header-h: 52px; --layout-sidebar-w: 224px; --layout-page-max: 1360px;
+}
+
+/* 관리 콘솔 모드 (추가) — <html data-mode="admin"> 로 켠다. 왼쪽 메뉴 전체가 관리용으로 바뀔 때
+   헤더 · 선택 상태 · 메뉴 바탕을 인디고 계열로 바꿔 "지금 관리 화면"임을 한눈에 구분한다.
+   주 동작 색(블루)은 그대로 둔다 — 버튼 의미는 모드와 관계없이 같아야 한다. */
+:root {
+  --c-admin-header-bg: #262B4A; --c-admin-header-dim: #B7BCD6;
+  --c-admin-sidebar-bg: #FAFAFD; --c-admin-line: #E3E5F0;
+  --c-admin-selected-bg: #ECEEF8; --c-admin-selected-ink: #3A4590;
+  --c-admin-badge-bg: rgba(255, 255, 255, .14); --c-admin-badge-ink: #FFFFFF; --c-admin-badge-line: rgba(255, 255, 255, .28);
+}
+[data-mode='admin'] {
+  --c-header-bg: var(--c-admin-header-bg); --c-header-dim: var(--c-admin-header-dim);
+  --c-selected-bg: var(--c-admin-selected-bg); --c-selected-ink: var(--c-admin-selected-ink);
+  --c-primary-soft: var(--c-admin-selected-bg); --c-primary-ink: var(--c-admin-selected-ink);
+}
+
+/* 다크 모드 — 토큰만 정의 (1차 적용은 선택). <html data-theme="dark"> 로 켠다 */
+[data-theme='dark'] {
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .35);
+  --shadow-hover: 0 6px 18px rgba(0, 0, 0, .45);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, .55);
+  --focus-ring: 0 0 0 3px rgba(94, 160, 220, .4);
+
+  --c-bg: #0E1A1F; --c-bg-muted: #16252B;
+  --c-surface: #132228; --c-surface-2: #172930;
+  --c-line: #26393F; --c-line-soft: #1E3036; --c-line-strong: #3B5159; --c-line-control: #6E838D;
+  --c-text: #DCE5E9; --c-text-2: #B3C2C9; --c-heading: #F2F6F8; --c-muted: #93A6AF; --c-faint: #8396A0;
+  --c-disabled-bg: #1E3036; --c-disabled-text: #6E838D;
+
+  --c-primary: #4C95D6; --c-primary-hover: #6AA9E0; --c-primary-soft: #16314A; --c-primary-line: #24527A;
+  --c-primary-ink: #8DBDE8; --c-on-primary: #0B1A24; --c-accent: #4C95D6; --c-link: #7DB3E3;
+  --c-selected-bg: #16314A; --c-selected-ink: #B5D5F1;
+
+  --c-header-bg: #0B161A; --c-header-text: #F2F6F8; --c-header-dim: #93A6AF;
+  --c-dark: #2B4651; --c-dark-2: #36535F; --c-on-dark: #FFFFFF;
+
+  --c-ok: #3DBF8A; --c-ok-bg: #10302A; --c-ok-ink: #7AD6AE; --c-ok-line: #1F5A45;
+  --c-warn: #E3A23C; --c-warn-bg: #33270F; --c-warn-line: #5C4519; --c-warn-ink: #F0C47A;
+  --c-err: #F0676C; --c-err-bg: #3A1719; --c-err-line: #66282C; --c-err-ink: #F59A9E;
+  --c-info: #4C95D6; --c-info-bg: #16314A; --c-info-ink: #8DBDE8; --c-info-line: #24527A;
+  --c-neutral-bg: #1E3036; --c-neutral-ink: #C3D0D6;
+
+  --c-kind-agent: #A9B6E6; --c-kind-agent-bg: #1E2640;
+  --c-kind-skill: #C9B2E6; --c-kind-skill-bg: #2A2138;
+  --c-kind-knowledge: #8FD0CF; --c-kind-knowledge-bg: #12302F;
+  --c-kind-project: #DDBF86; --c-kind-project-bg: #2E2614;
+  --c-kind-tool: #B3C2C9; --c-kind-tool-bg: #1E3036;
+
+  --c-chart-grid: #1E3036; --c-chart-axis: #6E838D;
+
+  --avatar-1: #1C2A3C; --avatar-2: #12302F; --avatar-3: #1A2C1D; --avatar-4: #2E2614;
+  --avatar-5: #33201C; --avatar-6: #2A2138; --avatar-7: #1E2640; --avatar-8: #1E3036;
+  --avatar-ink: #C3D0D6;
+  --avatar-bg: #1E3036; --avatar-fg: #F2F6F8; --avatar-line: #26393F;
+  --avatar-1-fg: #9BB8DE; --avatar-2-fg: #8FD0CF; --avatar-3-fg: #A5CC9E; --avatar-4-fg: #DDBF86;
+  --avatar-5-fg: #E5A595; --avatar-6-fg: #C9B2E6; --avatar-7-fg: #A9B6E6; --avatar-8-fg: #B3C2C9;
+}

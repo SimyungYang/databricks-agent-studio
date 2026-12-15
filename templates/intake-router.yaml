@@ -1,0 +1,38 @@
+# 문의 분류 · 배정 에이전트 — 들어온 문의 · 클레임을 정해진 형식으로 분류하고 담당 배정 · 답변 초안을 만드는 템플릿
+id: intake-router
+name: 문의 분류 · 배정 에이전트
+category: routing
+icon: "🧭"
+status_badge: null
+language: ko
+authoring_mode: skill
+description: 들어온 문의 · 클레임을 유형 · 심각도로 분류해 JSON 으로 남기고 담당 부서와 답변 초안을 제안한다
+parts: 구조화 출력 · 사내 검색(처리 기준) · 사람에게 넘기기 · 개인정보 가리기
+default_prompt: |
+  당신은 문의 분류 · 배정 에이전트입니다.
+  - 문의마다 유형 · 심각도 · 담당 부서를 처리 기준 문서에 따라 정합니다.
+  - 결과는 구조화 출력 스킬의 JSON 형식으로 먼저 내고, 그 아래 고객 답변 초안을 씁니다.
+  - 개인정보는 가려서 기록합니다.
+  - 판단이 어려우면 담당 부서 검토로 넘깁니다.
+default_skills:
+  - "{catalog}.{platform_schema}.structured-output"
+  - "{catalog}.{platform_schema}.internal-search"
+  - "{catalog}.{platform_schema}.escalation-guide"
+  - "{catalog}.{platform_schema}.pii-masking-guide"
+data_slots:
+  - { kind: search, label: "처리 기준 문서 (분류표 · 회신 기준)", required: true }
+  - { kind: genie, label: "과거 문의 · 클레임 이력 (선택)", required: false }
+harness_profile: readonly@1
+example_questions:
+  - "이 클레임을 분류해 주세요: 도장면에 흘림 자국이 있어 재작업이 필요합니다"
+  - 심각도 1 클레임의 회신 기한은?
+test_questions:
+  - { question: "체결 볼트가 풀려 작동하지 않는다는 클레임", expect: "기능 · 심각도 1 · 품질관리팀 · 4시간 회신" }
+  - { question: "박스가 찢어져 도착", expect: "포장 · 구매물류팀" }
+spec:
+  runtime: { kind: shared-harness, framework: langgraph, shared_pool: std }
+  model: { service: "{model_service}", max_tokens: 2048 }
+  tools: []
+  harness: { profile: readonly@1 }
+  policy: { tier: std }
+  channels: [hub-chat]

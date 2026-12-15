@@ -1,0 +1,36 @@
+/* 트랙 E 화면 전용 (스킬 · 연결 · 도구 추가 창) — 목업 styles.css 의 같은 이름 클래스를 셸 토큰으로. 공용으로 올릴 때는 kit 담당에게. */
+.sk-layout { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 16px; align-items: start; }
+.sk-cats { display: flex; flex-direction: column; gap: 1px; position: sticky; top: 8px; }
+.sk-cat { display: flex; justify-content: space-between; align-items: center; border: 0; background: transparent; text-align: left;
+  padding: 6px 10px; border-radius: var(--radius-sm); font-size: var(--fs-sm); color: var(--c-text-2); cursor: pointer; }
+.sk-cat span { font-size: var(--fs-2xs); color: var(--c-faint); }
+.sk-cat:hover, .sk-cat.on { background: var(--c-surface-2); }
+.sk-cat.on { color: var(--c-heading); font-weight: var(--fw-heavy); }
+.sk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.sk-grid .sk-card { min-height: 116px; }
+.sk-card .sk-n { color: var(--c-heading); font-size: var(--fs-md); }
+.sk-card .sk-d { color: var(--c-text-2); line-height: var(--lh-base); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sk-card .sk-m { gap: 8px; margin-top: auto; }
+.kv-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--c-line-soft); font-size: var(--fs-sm); }
+.kv-row:last-child { border-bottom: 0; }
+.kv-row .k { color: var(--c-muted); flex: none; }
+.kv-row .v { color: var(--c-heading); font-weight: var(--fw-semibold); text-align: right; word-break: break-all; }
+.code-box { font-family: var(--font-mono); font-size: 12px; line-height: 18px; background: var(--c-surface-2); color: var(--c-text);
+  border: 1px solid var(--c-line); border-radius: var(--radius-sm); padding: 8px 12px; white-space: pre-wrap; word-break: break-all;
+  max-height: 320px; overflow: auto; }
+.e-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 16px; }
+.e-step { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--c-line);
+  font-size: var(--fs-sm); color: var(--c-muted); background: var(--c-surface); }
+.e-step .n { width: 18px; height: 18px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 11px; background: var(--c-surface-2); }
+.e-step.on { color: var(--c-heading); border-color: var(--c-primary-line); font-weight: var(--fw-heavy); }
+.e-step.on .n { background: var(--c-primary); color: #fff; }
+.e-step.done { color: var(--c-text-2); cursor: pointer; }
+.e-step.done .n { background: var(--c-ok); color: #fff; }
+.att-row { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 1px solid var(--c-line); border-radius: var(--radius-md);
+  margin-top: 8px; background: var(--c-surface); }
+.att-row .an { font-weight: var(--fw-semibold); color: var(--c-heading); }
+.att-row .ad { font-size: var(--fs-xs); color: var(--c-muted); }
+.att-sub { margin: 4px 0 0 14px; padding: 8px 10px; border-left: 2px solid var(--c-line); }
+.ta-grid { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 14px; }
+.sk-md { font-family: var(--font-mono); font-size: 12.5px; line-height: 1.65; white-space: pre-wrap; background: var(--c-surface-2);
+  border: 1px solid var(--c-line); border-radius: var(--radius-sm); padding: 14px 16px; max-height: 560px; overflow: auto; }

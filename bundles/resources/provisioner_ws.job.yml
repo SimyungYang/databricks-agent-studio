@@ -1,0 +1,40 @@
+resources:
+  jobs:
+    provisioner_ws:
+      permissions:
+        - level: CAN_MANAGE_RUN   # shell app SP submits and polls runs
+          service_principal_name: ${resources.apps.shell.service_principal_client_id}
+      name: agent-studio-provisioner-ws
+      description: Agent Studio — workspace provisioner for one project (groups · schema · volumes · grants · model service)
+      max_concurrent_runs: 10
+      tags: { agent_studio: platform }
+      parameters:
+        - { name: project_key, default: "" }
+        - { name: owner_email, default: "" }
+        - { name: data_class, default: internal }
+        - { name: model, default: "${var.default_model}" }
+        - { name: members_json, default: "[]" }
+        - { name: rate_limits_json, default: "" }   # "" = keep the model service limits
+        - { name: policy_json, default: "" }        # "" = keep tier · budget (policy module)
+      tasks:
+        - task_key: provision
+          environment_key: default
+          spark_python_task:
+            python_file: ../../jobs/provisioner_ws/main.py
+            parameters:
+              - --root=${workspace.file_path}
+              - --project_key={{job.parameters.project_key}}
+              - --owner_email={{job.parameters.owner_email}}
+              - --data_class={{job.parameters.data_class}}
+              - --model={{job.parameters.model}}
+              - --members_json={{job.parameters.members_json}}
+              - --rate_limits_json={{job.parameters.rate_limits_json}}
+              - --policy_json={{job.parameters.policy_json}}
+              - --catalog=${var.catalog}
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
+            dependencies:
+              - databricks-sdk==0.174.0
+

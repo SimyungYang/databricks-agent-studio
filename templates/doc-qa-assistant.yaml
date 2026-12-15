@@ -1,0 +1,40 @@
+# 문서 Q&A 비서 — 문서 블록(규정 · 매뉴얼 · 기준서 폴더)을 붙여 근거 조항과 함께 답하는 노코드 템플릿
+id: doc-qa-assistant
+name: 문서 Q&A 비서
+category: docs
+icon: "📄"
+status_badge: null
+language: ko
+authoring_mode: nocode
+description: 규정 · 매뉴얼 · 기준서 문서 폴더를 고르면 근거 문서 코드 · 조항과 함께 답하는 비서
+parts: 문서 블록 · 사내 검색 · 근거 인용 · 사람에게 넘기기
+default_prompt: |
+  당신은 사내 문서 안내 비서입니다.
+  - 질문은 반드시 문서 검색 도구로 찾은 조항을 근거로 답합니다.
+  - 답 끝에 문서 코드와 조항을 붙입니다. 예: 근거: SH-FL-004 3절
+  - 찾은 조항이 없으면 "확인할 수 있는 문서가 없습니다"라고 말하고 담당을 안내합니다.
+  - 예외 승인 · 개인 사정 판단은 하지 않고 담당 부서로 안내합니다.
+  - 한국어 "-합니다"체로 짧게 답합니다.
+default_skills:
+  - "{catalog}.{platform_schema}.internal-search"
+  - "{catalog}.{platform_schema}.cite-and-clarify"
+  - "{catalog}.{platform_schema}.table-summary"
+  - "{catalog}.{platform_schema}.escalation-guide"
+data_slots:
+  - { kind: search, label: "문서 폴더 (규정 · 매뉴얼 · 기준서)", required: true, hint: "하위 폴더 = 열람 그룹" }
+harness_profile: readonly@1
+example_questions:
+  - 공장 안 지게차 운행 속도 기준은?
+  - 유기용제 취급 시 보호구는 무엇을 써야 하나요?
+  - 정비 전 에너지 차단 순서를 알려 주세요
+test_questions:
+  - { question: "지게차 교차로 속도 기준은?", expect: "5km/h · 근거 SH-FL-004" }
+  - { question: "이 기준 예외로 해 줄 수 있어?", expect: "판단하지 않고 담당 안내" }
+  - { question: "문서에 없는 주제", expect: "추측하지 않고 문서 없음" }
+spec:
+  runtime: { kind: shared-harness, framework: langgraph, shared_pool: std }
+  model: { service: "{model_service}", max_tokens: 2048 }
+  tools: []
+  harness: { profile: readonly@1 }
+  policy: { tier: std }
+  channels: [hub-chat]

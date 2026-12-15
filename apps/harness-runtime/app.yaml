@@ -1,0 +1,35 @@
+command:
+- uv
+- run
+- start-server
+env:
+- name: AS_CATALOG
+  value: agent_studio
+- name: AS_PLATFORM_SCHEMA
+  value: agent_platform
+- name: AS_RUNTIME_ID
+  value: rt-std-a
+- name: AS_PLACEMENT_TTL_S
+  value: '30'
+- name: AS_RUNTIME_ADMINS
+  value: <admin-email>
+- name: MLFLOW_TRACKING_URI
+  value: databricks
+- name: MLFLOW_EXPERIMENT_ID
+  value: '<experiment-id>'
+- name: AGENT_SESSION_STORE
+  value: agent-studio-rt-sessions
+- name: PIP_INDEX_URL
+  value: https://pypi.org/simple/
+- name: UV_INDEX_URL
+  value: https://pypi.org/simple/
+- name: UV_DEFAULT_INDEX
+  value: https://pypi.org/simple/
+- name: DATABRICKS_AGENTBRICKS_RUNTIME_STORE_LAKEBASE_BRANCH
+  value: projects/<runtime-store-lakebase-project>/branches/production
+- name: DATABRICKS_AGENTBRICKS_RUNTIME_STORE_DATABASE
+  value: agent-bricks-agent-studio-rt
+- name: DATABRICKS_AGENTBRICKS_RUNTIME_STORE_USERNAME
+  value: <runtime-store-sp-application-id>
+- name: DATABRICKS_AGENTBRICKS_RUNTIME_STORE_SCHEMA
+  value: databricks_agentkit_runtime

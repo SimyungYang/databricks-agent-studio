@@ -1,0 +1,24 @@
+# 옮긴 코드 에이전트의 빈 틀 — 기존 코드 옮기기(트랙 K)가 '나만' 초안을 등록할 때 씀. 템플릿 고르기 화면에는 보이지 않음(kind: migrate).
+# 지침 · 도구 · 시험 질문 · 코드 위치(metadata.code_source)는 옮긴 값으로 채움.
+id: code-migrate
+name: 옮긴 코드 에이전트
+kind: migrate
+category: dev
+status_badge: null
+language: ko
+authoring_mode: code
+description: 다른 프레임워크 코드에서 옮긴 에이전트 — 지침 · 도구 · 시험 질문은 옮긴 값으로 채웁니다
+parts: 옮긴 지침 · 바꾼 도구
+default_prompt: ""
+default_skills: []
+data_slots: []
+harness_profile: readonly@1
+example_questions: []
+test_questions: []
+spec:
+  runtime: { kind: shared-harness, framework: langgraph, shared_pool: std }
+  model: { service: "{model_service}", max_tokens: 4096 }
+  tools: []
+  harness: { profile: readonly@1 }
+  policy: { tier: std }
+  channels: [hub-chat]

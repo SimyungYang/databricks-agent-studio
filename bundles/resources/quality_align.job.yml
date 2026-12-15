@@ -1,0 +1,39 @@
+resources:
+  jobs:
+    quality_align:
+      # 판정 기준 맞추기 (T190F2) — MLflow judge.align(MemAlign) 로 판정기를 사람 판단에 맞춤. 셸이 run_now 로 부름
+      permissions:
+        - level: CAN_MANAGE_RUN   # shell app SP submits and polls runs
+          service_principal_name: ${resources.apps.shell.service_principal_client_id}
+      name: agent-studio-quality-align
+      description: Agent Studio — align a judge with human feedback (MLflow judge.align · MemAlign) → new scorer recipe version
+      max_concurrent_runs: 5
+      tags: { agent_studio: platform }
+      parameters:
+        - { name: experiment_id, default: "" }
+        - { name: scorer_b64, default: "" }
+        - { name: trace_ids_b64, default: "" }
+        - { name: reflection_model, default: "databricks:/databricks-claude-sonnet-5-5" }
+        - { name: embedding_model, default: "databricks:/databricks-qwen3-embedding-0-6b" }
+      tasks:
+        - task_key: align
+          environment_key: default
+          spark_python_task:
+            python_file: ../../jobs/quality_align/main.py
+            parameters:
+              - --root=${workspace.file_path}
+              - --experiment_id={{job.parameters.experiment_id}}
+              - --scorer_b64={{job.parameters.scorer_b64}}
+              - --trace_ids_b64={{job.parameters.trace_ids_b64}}
+              - --reflection_model={{job.parameters.reflection_model}}
+              - --embedding_model={{job.parameters.embedding_model}}
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
+            dependencies:
+              - databricks-sdk==0.174.0
+              - mlflow[databricks]==3.18.1
+              - databricks-agents==1.13.0
+              - dspy>=3.0
+              - litellm

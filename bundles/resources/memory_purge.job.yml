@@ -1,0 +1,29 @@
+resources:
+  jobs:
+    memory_purge:
+      permissions:
+        - level: CAN_MANAGE_RUN   # shell app SP submits and polls runs
+          service_principal_name: ${resources.apps.shell.service_principal_client_id}
+      name: agent-studio-memory-purge
+      description: Agent Studio — delete a person's agent sessions and memories, or apply retention
+      max_concurrent_runs: 20
+      tags: { agent_studio: platform }
+      parameters:
+        - { name: config_b64, default: "" }
+        - { name: deletion_id, default: "" }
+      tasks:
+        - task_key: main
+          environment_key: default
+          spark_python_task:
+            python_file: ../../jobs/memory_purge/main.py
+            parameters:
+              - --root=${workspace.file_path}
+              - --config_b64={{job.parameters.config_b64}}
+              - --deletion_id={{job.parameters.deletion_id}}
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
+            dependencies:
+              - databricks-sdk==0.174.0
+              - httpx

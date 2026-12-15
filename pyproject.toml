@@ -1,0 +1,22 @@
+[project]
+name = "agent-studio"
+version = "0.1.0"
+description = "Agent Studio — enterprise agent standard platform (monorepo root)"
+requires-python = ">=3.11"
+dependencies = []
+
+# uv workspace — local env is .venv311 (the legacy .venv is Python 3.9 and is left untouched).
+# Install for development:
+#   uv pip install --python .venv311/bin/python -e packages/agent-spec -e packages/platform-core \
+#       -e packages/provisioner -e packages/harness
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"

@@ -1,0 +1,45 @@
+resources:
+  jobs:
+    agent_publish:
+      permissions:
+        - level: CAN_MANAGE_RUN   # shell app SP submits and polls runs
+          service_principal_name: ${resources.apps.shell.service_principal_client_id}
+      name: agent-studio-agent-publish
+      description: Agent Studio — place an agent version on the shared runtime (experiment · UC traces · prompt · plan copy)
+      max_concurrent_runs: 10
+      tags: { agent_studio: platform }
+      parameters:
+        - { name: spec_b64, default: "" }
+        - { name: agent_id, default: "" }
+        - { name: agent_version_id, default: "" }
+        - { name: runtime_id, default: "${var.runtime_id}" }
+        - { name: memory_json, default: "" }   # plan.memory (shell: memory rules → store)
+        - { name: discovery_json, default: "" }   # skills.auto_discover candidates (shell: filtered library)
+        - { name: mode, default: "publish" }   # preview = builder's draft preview (own experiment · builders only)
+      tasks:
+        - task_key: publish
+          environment_key: default
+          spark_python_task:
+            python_file: ../../jobs/agent_publish/main.py
+            parameters:
+              - --root=${workspace.file_path}
+              - --spec_b64={{job.parameters.spec_b64}}
+              - --agent_id={{job.parameters.agent_id}}
+              - --agent_version_id={{job.parameters.agent_version_id}}
+              - --runtime_id={{job.parameters.runtime_id}}
+              - --memory_json={{job.parameters.memory_json}}
+              - --discovery_json={{job.parameters.discovery_json}}
+              - --mode={{job.parameters.mode}}
+              - --runtime_app=${var.runtime_app}
+              - --shell_app=agent-studio-shell
+              - --catalog=${var.catalog}
+              - --platform_schema=${var.platform_schema}
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
+            dependencies:
+              - databricks-sdk==0.174.0
+              - mlflow[databricks]==3.18.1
+              - pyyaml
+              - databricks-agentbricks==0.12.0   # agentbricks deploy (에이전트 전용 앱) — 없으면 FileNotFoundError .../bin/agentbricks (2026-12-15 실측)

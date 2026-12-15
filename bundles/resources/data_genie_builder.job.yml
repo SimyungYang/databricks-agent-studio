@@ -1,0 +1,29 @@
+resources:
+  jobs:
+    data_genie_builder:
+      permissions:
+        - level: CAN_MANAGE_RUN   # shell app SP submits and polls runs
+          service_principal_name: ${resources.apps.shell.service_principal_client_id}
+      name: agent-studio-data-genie-builder
+      description: Agent Studio — create or update a Genie Agent for a structured-data block, grant groups, run test questions
+      max_concurrent_runs: 20
+      tags: { agent_studio: platform }
+      parameters:
+        - { name: config_b64, default: "" }
+        - { name: connection_id, default: "" }
+      tasks:
+        - task_key: main
+          environment_key: default
+          spark_python_task:
+            python_file: ../../jobs/data_genie_builder/main.py
+            parameters:
+              - --root=${workspace.file_path}
+              - --config_b64={{job.parameters.config_b64}}
+              - --connection_id={{job.parameters.connection_id}}
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
+            dependencies:
+              - databricks-sdk==0.174.0
+              - httpx

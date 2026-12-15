@@ -1,0 +1,72 @@
+# Integration gate — only modules listed here are shipped by scripts/build_shell.sh (the integrator edits this file
+# when a module owner's integration request is accepted). One name per line (prefix fe: = frontend only); applies to
+#   frontend src/modules/<name>/, backend/modules/<name>.py, migrations/versions/<name>_*.py
+# core / shared
+core
+hub
+build
+console
+builder
+# integrator menus (모델 · 지침 · 하네스 프로필 · 사람 승인 · 실행 서버 · 게시 · 배포 · 하위 에이전트 · 정책 · 권한 · 운영)
+model
+instructions
+profiles
+approvals
+runtime
+release
+subagents
+policy
+ops
+authoring
+# UI v2 (shell owner): 초안 미리보기 · 말로 만들기 · 접근 요청 · 외부 A2A · 작업함 · 통합 검색 · 스킬 추천
+studio
+hub_access
+inbox
+skill_discovery
+quality_summary
+models_available
+playground
+announcements
+me
+directory
+# 대상 화면 담당 (통합 2026-12-10)
+connectors
+catalog_browse
+knowledge_semantics
+skill_hub
+# UI v2 objects (src/objects/<name>/ — prefix obj:). Shell-owned: home · me · hub · agents
+obj:home
+obj:me
+obj:hub
+obj:agents
+obj:skills
+obj:knowledge
+obj:projects
+obj:admin
+obj:connections
+obj:playground
+# owners' modules (integrated on request)
+skills
+tools
+data_connect
+memory
+data
+quality
+observe
+# not yet integrated → frontend/placeholders/<name>/ is shipped instead (skills · data); others are skipped.
+# On an owner's integration request add the module name here (frontend + backend + migrations ship together).
+# 구현 3차 통합 요청 (2026-12-15) — 다음 스냅숏 배포부터
+assistant
+projects
+coding
+obj:coding
+admin
+menu
+obj:quality-center
+# agents 가 create 를 import — 같이 실음 (스냅숏 2230 부터)
+obj:create
+obj:workflows
+a2a
+conversations
+knowledge_hub
+pick

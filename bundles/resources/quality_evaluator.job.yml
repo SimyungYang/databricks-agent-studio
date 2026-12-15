@@ -1,0 +1,47 @@
+resources:
+  jobs:
+    quality_evaluator:
+      permissions:
+        - level: CAN_MANAGE_RUN   # shell app SP submits and polls runs
+          service_principal_name: ${resources.apps.shell.service_principal_client_id}
+      name: agent-studio-quality-evaluator
+      description: Agent Studio — evaluate an agent version (mlflow.genai.evaluate on the replayed traces → Evaluation run)
+      max_concurrent_runs: 10
+      tags: { agent_studio: platform }
+      parameters:
+        - { name: eval_id, default: "" }
+        - { name: experiment_id, default: "" }
+        - { name: agent_ref, default: "" }
+        - { name: agent_name, default: "agent" }
+        - { name: version_label, default: "v" }
+        - { name: dataset, default: "" }
+        - { name: scorers_b64, default: "" }
+        - { name: replays_b64, default: "" }
+        - { name: max_rows, default: "50" }
+        - { name: judge_model, default: "databricks:/databricks-claude-sonnet-5-5" }
+      tasks:
+        - task_key: evaluate
+          environment_key: default
+          spark_python_task:
+            python_file: ../../jobs/quality_evaluator/main.py
+            parameters:
+              - --root=${workspace.file_path}
+              - --eval_id={{job.parameters.eval_id}}
+              - --experiment_id={{job.parameters.experiment_id}}
+              - --agent_ref={{job.parameters.agent_ref}}
+              - --agent_name={{job.parameters.agent_name}}
+              - --version_label={{job.parameters.version_label}}
+              - --dataset={{job.parameters.dataset}}
+              - --scorers_b64={{job.parameters.scorers_b64}}
+              - --replays_b64={{job.parameters.replays_b64}}
+              - --max_rows={{job.parameters.max_rows}}
+              - --judge_model={{job.parameters.judge_model}}
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
+            dependencies:
+              - databricks-sdk==0.174.0
+              - mlflow[databricks]==3.18.1
+              - databricks-agents==1.13.0
+              - httpx

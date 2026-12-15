@@ -1,0 +1,66 @@
+# Agent Studio platform bundle — ONE target per workspace (same-workspace multi-target → duplicate jobs).
+# Contains: shell app + platform jobs. NOT here: harness runtime app (agentbricks deploy),
+# per-project resources (provisioner SDK), Lakebase project and agent_platform schema (bootstrap script).
+bundle:
+  name: agent-studio
+
+# Integration gate: only integrated modules' resources are listed (the integrator adds a line per integration
+# request — same rule as apps/shell/integrated.txt). Unlisted resources/<module>_*.yml are not deployed.
+include:
+  - resources/shell.app.yml
+  - resources/provisioner_ws.job.yml
+  - resources/agent_publish.job.yml
+  - resources/skills_publish.job.yml
+  - resources/skills_test.job.yml
+  - resources/data_genie_builder.job.yml
+  - resources/data_rag_ingest.job.yml
+  - resources/data_search_eval.job.yml
+  - resources/memory_purge.job.yml
+  - resources/quality_evaluator.job.yml
+  - resources/quality_issue_scan.job.yml
+  - resources/quality_monitor_register.job.yml
+  - resources/authoring_scaffold.job.yml   # 코드 프로젝트 만들기 · 옮긴 코드 흐름 얹기 (C · K3) — 셸이 이름으로 찾음, run_as 없음
+  # - resources/quality_dashboard_views.job.yml   # run_as 셸 SP → 배포자에게 servicePrincipal.user 필요(배포자 권한 준비 뒤) — 그 뒤 켬
+
+sync:
+  paths:
+    - ../packages
+    - ../jobs
+    - ../templates
+    - ../skills_std
+    - ../apps/shell/dist_app
+    - ../apps/harness-runtime   # 게시 Job 이 에이전트 앱 원본으로 씀 (트랙 D 요청 2026-12-16)
+
+variables:
+  catalog:
+    description: UC catalog for platform and project schemas (override with --var catalog=<your-catalog>)
+    default: agent_studio
+  platform_schema:
+    default: agent_platform
+  warehouse_id:
+    description: Serverless SQL warehouse id (set with --var warehouse_id=... or BUNDLE_VAR_warehouse_id)
+  default_model:
+    default: system.ai.claude-sonnet-5-5
+  runtime_app:
+    description: Shared harness runtime app (deployed by agentbricks deploy)
+    default: agent-bricks-agent-studio-rt
+  runtime_id:
+    default: rt-std-a
+  shell_sp:
+    description: Shell app service principal (application id) — platform SP for jobs that must outlive a user (set after the first deploy)
+  lakebase_branch:
+    default: projects/agent-studio/branches/production
+  lakebase_database:
+    default: projects/agent-studio/branches/production/databases/databricks-postgres
+
+targets:
+  # One target per workspace. Pick the workspace with DATABRICKS_CONFIG_PROFILE or `-p <profile>`.
+  dev:
+    mode: production
+    default: true
+    workspace:
+      # not /Shared: job code runs as the deployer, so the folder must not be writable by all users
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    permissions:
+      - user_name: ${workspace.current_user.userName}
+        level: CAN_MANAGE

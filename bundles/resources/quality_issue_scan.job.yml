@@ -1,0 +1,39 @@
+resources:
+  jobs:
+    quality_issue_scan:
+      permissions:
+        - level: CAN_MANAGE_RUN   # shell app SP submits (on demand) and reads scheduled runs
+          service_principal_name: ${resources.apps.shell.service_principal_client_id}
+      name: agent-studio-quality-issue-scan
+      description: Agent Studio — issue inbox (error · slow · token spike · dislike · production scorer failure) + cause label
+      max_concurrent_runs: 3
+      tags: { agent_studio: platform }
+      schedule:                    # scheduled = every agent experiment, last 2 h; the shell applies the results
+        quartz_cron_expression: "0 7 * * * ?"
+        timezone_id: Asia/Seoul
+        pause_status: UNPAUSED
+      parameters:
+        - { name: agents_b64, default: "" }      # empty = all experiments under /Shared/agent-studio
+        - { name: since_h, default: "2" }
+        - { name: label, default: "true" }
+        - { name: label_limit, default: "10" }
+        - { name: judge_model, default: "databricks:/databricks-claude-sonnet-5-5" }
+      tasks:
+        - task_key: scan
+          environment_key: default
+          spark_python_task:
+            python_file: ../../jobs/quality_issue_scan/main.py
+            parameters:
+              - --root=${workspace.file_path}
+              - --agents_b64={{job.parameters.agents_b64}}
+              - --since_h={{job.parameters.since_h}}
+              - --label={{job.parameters.label}}
+              - --label_limit={{job.parameters.label_limit}}
+              - --judge_model={{job.parameters.judge_model}}
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
+            dependencies:
+              - databricks-sdk==0.174.0
+              - mlflow[databricks]==3.18.1
