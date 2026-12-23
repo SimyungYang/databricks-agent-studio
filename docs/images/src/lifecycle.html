@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Databricks Agent Studio — 만들기에서 운영까지</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#3A3838;
+ font-family:'DM Sans','Pretendard','Apple SD Gothic Neo',-apple-system,sans-serif;
+ -webkit-font-smoothing:antialiased;word-break:keep-all;line-height:1.4}
+#canvas{width:1200px;padding:20px}
+.dgm{border:1px solid #E4E2DD;border-radius:14px;background:#FDFCFB;padding:28px 26px 24px}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.bar{width:40px;height:5px;background:#FF3621;border-radius:3px}
+.kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#618794;font-weight:700}
+.title{font-size:22px;font-weight:700;color:#1B3139;letter-spacing:-.02em;margin:6px 0 22px}
+.title span{font-weight:400;color:#618794;font-size:15px;margin-left:8px}
+.flow{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr 22px 1fr 22px 1fr 22px 1fr 22px 1fr;align-items:stretch}
+.arr{display:flex;align-items:center;justify-content:center}
+.step{border-radius:10px;padding:14px 10px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;background:#FFF1ED;border:1px solid #FFCFC2}
+.step.last{background:#1B3139;border-color:#1B3139}
+.no{font-family:'DM Mono',monospace;font-size:11.5px;color:#FF3621;font-weight:500}
+.last .no{color:#FF8A73}
+.st{font-size:15px;font-weight:700;color:#1B3139;margin-top:4px}
+.last .st{color:#fff}
+.who{font-size:11px;font-weight:700;border-radius:99px;padding:2px 9px;margin-top:8px;white-space:nowrap}
+.u{color:#1B3139;background:#EDF1F4;border:1px solid #C4CCD6}
+.desc{font-size:12px;color:#618794;margin-top:8px;line-height:1.45}
+.last .desc{color:#C4CCD6}
+.feat{white-space:nowrap;margin-top:auto;padding-top:10px;font-size:11px;color:#FF3621;font-weight:700;letter-spacing:.02em}
+.last .feat{color:#FF8A73}
+.gate{font-size:10.5px;font-weight:700;color:#00A972;background:#E5F6EF;border-radius:99px;padding:2px 8px;margin-top:6px;white-space:nowrap}
+.loop{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr 22px 1fr 22px 1fr 22px 1fr 22px 1fr;margin-top:10px}
+.loopin{grid-column:3 / 14;display:flex;align-items:center;gap:0}
+.line{flex:1;height:0;border-top:1.6px dashed #1B3139}
+.ll{font-size:12px;color:#1B3139;background:#FDFCFB;padding:0 10px;white-space:nowrap}
+.ll b{font-weight:700}
+</style>
+</head>
+<body>
+<div id="canvas"><div class="dgm">
+  <div class="head"><div class="bar"></div><div class="kick">Databricks Agent Studio · Lifecycle</div></div>
+  <div class="title">과제 등록에서 운영까지, 한 화면에서<span>만들기 방법은 여럿, 게시 · 운영 기준은 하나</span></div>
+
+  <div class="flow">
+    <div class="step"><div class="no">01</div><div class="st">과제 등록</div><div class="who u">과제 오너 · 관리자</div>
+      <div class="desc">과제 신청 → 승인 → 스키마 · 그룹 · 모델 · 예산 자동 준비</div><div class="feat">Unity Catalog · Jobs</div></div>
+    <div class="arr"><svg width="20" height="14" viewBox="0 0 20 14" fill="none"><path d="M0 7h12" stroke="#FF3621" stroke-width="1.6"/><path d="M11 2l7 5-7 5z" fill="#FF3621"/></svg></div>
+    <div class="step"><div class="no">02</div><div class="st">만들기</div><div class="who u">과제 구성원</div>
+      <div class="desc">노코드 · 스킬 · 프레임워크 · 멀티 에이전트 · 데이터 질문</div><div class="feat">Agent Bricks · Genie</div></div>
+    <div class="arr"><svg width="20" height="14" viewBox="0 0 20 14" fill="none"><path d="M0 7h12" stroke="#FF3621" stroke-width="1.6"/><path d="M11 2l7 5-7 5z" fill="#FF3621"/></svg></div>
+    <div class="step"><div class="no">03</div><div class="st">미리보기</div><div class="who u">과제 구성원</div>
+      <div class="desc">초안을 바로 실행하고 트레이스로 단계별 동작 확인</div><div class="feat">MLflow 트레이스</div></div>
+    <div class="arr"><svg width="20" height="14" viewBox="0 0 20 14" fill="none"><path d="M0 7h12" stroke="#FF3621" stroke-width="1.6"/><path d="M11 2l7 5-7 5z" fill="#FF3621"/></svg></div>
+    <div class="step"><div class="no">04</div><div class="st">평가</div><div class="who u">과제 구성원</div>
+      <div class="desc">평가 세트 · 채점기로 품질 측정</div><div class="gate">게시 기준 확인</div><div class="feat">MLflow</div></div>
+    <div class="arr"><svg width="20" height="14" viewBox="0 0 20 14" fill="none"><path d="M0 7h12" stroke="#FF3621" stroke-width="1.6"/><path d="M11 2l7 5-7 5z" fill="#FF3621"/></svg></div>
+    <div class="step"><div class="no">05</div><div class="st">게시 승인</div><div class="who u">과제 오너</div>
+      <div class="desc">게시 요청 승인 → 실행 설정 · 권한 · 실험 자동 생성</div><div class="feat">Lakeflow Jobs</div></div>
+    <div class="arr"><svg width="20" height="14" viewBox="0 0 20 14" fill="none"><path d="M0 7h12" stroke="#00A972" stroke-width="1.6"/><path d="M11 2l7 5-7 5z" fill="#00A972"/></svg></div>
+    <div class="step"><div class="no">06</div><div class="st">허브 대화</div><div class="who u">사용자</div>
+      <div class="desc">공식 에이전트를 찾아 자기 권한으로 대화</div><div class="feat">Unity Gateway</div></div>
+    <div class="arr"><svg width="20" height="14" viewBox="0 0 20 14" fill="none"><path d="M0 7h12" stroke="#FF3621" stroke-width="1.6"/><path d="M11 2l7 5-7 5z" fill="#FF3621"/></svg></div>
+    <div class="step last"><div class="no">07</div><div class="st">품질 · 비용 운영</div><div class="who u">과제 오너 · 관리자</div>
+      <div class="desc">사용량 · 비용 · 문제 대화 확인, 사람 검토</div><div class="feat">MLflow · 시스템 테이블</div></div>
+  </div>
+
+  <div class="loop">
+    <div class="loopin">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex:none"><path d="M9 2 2 7l7 5z" fill="#1B3139"/></svg>
+      <div class="line"></div>
+      <div class="ll"><b>고쳐서 다시 게시</b> — 찾은 문제 · 검토 결과로 지침 · 스킬 · 데이터를 고칩니다</div>
+      <div class="line"></div>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex:none"><path d="M7 14V0" stroke="#1B3139" stroke-width="1.6"/></svg>
+    </div>
+  </div>
+</div></div>
+</body>
+</html>

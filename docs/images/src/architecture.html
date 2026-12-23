@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Databricks Agent Studio — 구조</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FFFFFF;color:#3A3838;
+ font-family:'DM Sans','Pretendard','Apple SD Gothic Neo',-apple-system,sans-serif;
+ -webkit-font-smoothing:antialiased;word-break:keep-all;line-height:1.4}
+#canvas{width:1200px;padding:20px}
+.dgm{border:1px solid #E4E2DD;border-radius:14px;background:#FDFCFB;padding:28px 30px 24px}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.bar{width:40px;height:5px;background:#FF3621;border-radius:3px}
+.kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#618794;font-weight:700}
+.title{font-size:22px;font-weight:700;color:#1B3139;letter-spacing:-.02em;margin:6px 0 20px}
+.title span{font-weight:400;color:#618794;font-size:15px;margin-left:8px}
+
+.grid{display:grid;grid-template-columns:112px 1fr 300px;column-gap:18px}
+.lab{display:flex;flex-direction:column;justify-content:center;padding-right:6px;border-right:2px solid #E4E2DD}
+.lab .n{font-family:'DM Mono',monospace;font-size:11px;color:#FF3621;font-weight:500}
+.lab .t{font-size:14px;font-weight:700;color:#1B3139;margin-top:2px}
+.lab .s{font-size:11.5px;color:#618794;margin-top:2px}
+.span2{grid-column:2 / 4}
+.gap{height:44px;display:flex;align-items:center}
+.gapcell{display:flex;align-items:center;justify-content:center;gap:10px;height:44px}
+.al{font-size:12px;color:#618794;white-space:nowrap}
+.al b{color:#1B3139;font-weight:600}
+
+.row{display:flex;gap:12px}
+.row>.node{display:flex;flex-direction:column;justify-content:center;align-items:center}
+.node{flex:1;border-radius:10px;padding:12px 14px;text-align:center}
+.node .nt{font-size:14.5px;font-weight:700;color:#1B3139}
+.node .ns{font-size:12px;color:#618794;margin-top:3px}
+.cool{background:#EDF1F4;border:1px solid #C4CCD6}
+.warm{background:#FFF1ED;border:1px solid #FFCFC2}
+.warmtop{background:#FFF1ED;border:1px solid #FFCFC2;border-top:3px solid #FF3621}
+.white{background:#fff;border:1px solid #E4E2DD}
+.navy{background:#1B3139;border:1px solid #1B3139}
+.navy .nt{color:#fff} .navy .ns{color:#C4CCD6}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.05em;border-radius:99px;padding:2px 8px;margin-top:6px}
+.tag.d{color:#FF3621;background:#fff;border:1px solid #FFCFC2}
+.tag.n{color:#FF8A73;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.box{border-radius:12px;padding:12px}
+.box .bh{font-size:11.5px;font-weight:700;color:#618794;letter-spacing:.04em;margin:0 0 9px 2px}
+.uc{background:#FFF1ED;border:1.5px solid #FF3621;border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:22px}
+.uc .nt{font-size:16px;font-weight:700;color:#1B3139;white-space:nowrap}
+.uc .items{display:flex;gap:8px;flex:1;justify-content:flex-end}
+.chip{background:#fff;border:1px solid #FFCFC2;border-radius:99px;padding:5px 12px;font-size:12.5px;color:#1B3139;white-space:nowrap}
+.foot{margin-top:18px;display:flex;gap:18px;justify-content:center;font-size:12px;color:#618794}
+.lg{display:flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:4px}
+.dash{width:2px;height:100%;background:repeating-linear-gradient(#618794 0 5px,transparent 5px 10px)}
+</style>
+</head>
+<body>
+<div id="canvas"><div class="dgm">
+  <div class="head"><div class="bar"></div><div class="kick">Databricks Agent Studio · Reference Architecture</div></div>
+  <div class="title">화면은 앱이, 권한 · 실행 · 기록 · 평가 · 비용은 Databricks 가<span>사람 · 화면 · 실행 · Databricks 기능 · 거버넌스</span></div>
+
+  <div class="grid">
+    <!-- 사람 -->
+    <div class="lab"><div class="n">01</div><div class="t">사람</div><div class="s">역할 3개</div></div>
+    <div class="span2 row">
+      <div class="node cool"><div class="nt">사용자</div><div class="ns">허브에서 공식 에이전트와 대화</div></div>
+      <div class="node cool"><div class="nt">과제 오너</div><div class="ns">구성원 · 예산 · 모델 · 게시 승인</div></div>
+      <div class="node cool"><div class="nt">관리자</div><div class="ns">정책 · 가드레일 · 전체 비용</div></div>
+    </div>
+
+    <div></div>
+    <div class="span2 gapcell">
+      <svg width="14" height="30" viewBox="0 0 14 30" fill="none"><path d="M7 0v22" stroke="#FF3621" stroke-width="1.6"/><path d="M2 21l5 7 5-7z" fill="#FF3621"/></svg>
+      <span class="al">워크스페이스 계정으로 로그인</span>
+    </div>
+
+    <!-- 화면 -->
+    <div class="lab"><div class="n">02</div><div class="t">화면</div><div class="s">앱이 만드는 부분</div></div>
+    <div class="span2 node navy" style="padding:16px 18px">
+      <div class="nt" style="font-size:17px">셸 앱 — 하나의 화면</div>
+      <div class="ns">홈 · 허브 · 에이전트 빌더 · 스킬 · 데이터 · 지식 · 과제 · 현황 대시보드</div>
+      <span class="tag n">DATABRICKS APPS · REACT + FASTAPI</span>
+    </div>
+
+    <div></div>
+    <div class="gapcell">
+      <svg width="14" height="30" viewBox="0 0 14 30" fill="none"><path d="M7 0v22" stroke="#FF3621" stroke-width="1.6"/><path d="M2 21l5 7 5-7z" fill="#FF3621"/></svg>
+      <span class="al"><b>대화 · 미리보기</b> — 요청한 사용자 권한으로</span>
+    </div>
+    <div class="gapcell">
+      <svg width="14" height="30" viewBox="0 0 14 30" fill="none"><path d="M7 0v22" stroke="#1B3139" stroke-width="1.6"/><path d="M2 21l5 7 5-7z" fill="#1B3139"/></svg>
+      <span class="al"><b>상태 저장 · 오래 걸리는 일</b></span>
+    </div>
+
+    <!-- 실행 -->
+    <div class="lab"><div class="n">03</div><div class="t">실행</div><div class="s">에이전트 · 작업</div></div>
+    <div class="box white">
+      <div class="bh">에이전트 실행</div>
+      <div class="row" style="height:calc(100% - 26px)">
+        <div class="node warmtop" style="display:flex;flex-direction:column;justify-content:center;align-items:center"><div class="nt">공용 실행 서버</div><div class="ns">에이전트 설정(Agent Spec)을 받아 실행</div><span class="tag d">AGENT BRICKS</span></div>
+        <div class="node warm" style="display:flex;flex-direction:column;justify-content:center;align-items:center"><div class="nt">에이전트별 앱</div><div class="ns">따로 떼어 돌릴 에이전트</div><span class="tag d">DATABRICKS APPS</span></div>
+      </div>
+    </div>
+    <div class="box white">
+      <div class="bh">앱 상태 · 배치 작업</div>
+      <div class="row" style="flex-direction:column;gap:8px">
+        <div class="node warm" style="padding:9px 12px"><div class="nt">Lakebase</div><div class="ns">앱 상태 · 요청 · 승인 이력</div></div>
+        <div class="node warm" style="padding:9px 12px"><div class="nt">Lakeflow Jobs</div><div class="ns">과제 준비 · 게시 · 색인 · 평가</div></div>
+      </div>
+    </div>
+
+    <div></div>
+    <div class="gapcell">
+      <svg width="14" height="30" viewBox="0 0 14 30" fill="none"><path d="M7 0v22" stroke="#FF3621" stroke-width="1.6"/><path d="M2 21l5 7 5-7z" fill="#FF3621"/></svg>
+      <span class="al"><b>모델 · 데이터 · 도구 호출</b>, 실행 기록</span>
+    </div>
+    <div class="gapcell">
+      <svg width="14" height="30" viewBox="0 0 14 30" fill="none"><path d="M7 0v22" stroke="#1B3139" stroke-width="1.6"/><path d="M2 21l5 7 5-7z" fill="#1B3139"/></svg>
+      <span class="al"><b>자원 만들기 · 평가 실행</b></span>
+    </div>
+
+    <!-- Databricks 기능 -->
+    <div class="lab"><div class="n">04</div><div class="t">Databricks 기능</div><div class="s">일을 맡는 부분</div></div>
+    <div class="row">
+      <div class="node warmtop"><div class="nt">Unity Gateway</div><div class="ns">모델 · 한도 · 가드레일</div></div>
+      <div class="node warmtop"><div class="nt">Genie Agents</div><div class="ns">표 데이터 질문</div></div>
+      <div class="node warmtop"><div class="nt">AI Search</div><div class="ns">문서 검색</div></div>
+      <div class="node warmtop"><div class="nt">MLflow</div><div class="ns">트레이스 · 평가</div></div>
+    </div>
+    <div class="node white" style="padding:10px 12px">
+      <div class="ns" style="margin:0 0 7px;font-weight:700;color:#618794">Job 이 만들고 돌리는 것</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">
+        <span class="chip">과제 스키마 · 그룹 · 예산</span><span class="chip">Genie Agents</span>
+        <span class="chip">AI Search 색인</span><span class="chip">MLflow 평가</span>
+      </div>
+    </div>
+
+    <div></div>
+    <div class="span2 gapcell">
+      <svg width="14" height="30" viewBox="0 0 14 30" fill="none"><path d="M7 0v22" stroke="#FF3621" stroke-width="1.6"/><path d="M2 21l5 7 5-7z" fill="#FF3621"/></svg>
+      <span class="al">모든 자원 · 권한이 <b>Unity Catalog</b> 한곳에</span>
+    </div>
+
+    <!-- 기반 -->
+    <div class="lab"><div class="n">05</div><div class="t">거버넌스</div><div class="s">권한 · 자산</div></div>
+    <div class="span2 uc">
+      <div><div class="nt">Unity Catalog</div><div class="ns" style="font-size:12px;color:#618794;margin-top:2px">과제마다 스키마 하나 · 계정 그룹으로 역할 구분</div></div>
+      <div class="items">
+        <span class="chip">과제 스키마</span><span class="chip">스킬</span><span class="chip">함수 · 도구</span>
+        <span class="chip">볼륨 · 문서</span><span class="chip">모델 서비스</span><span class="chip">평가 데이터셋</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="lg"><div class="sw" style="background:#EDF1F4;border:1px solid #C4CCD6"></div>사람</div>
+    <div class="lg"><div class="sw" style="background:#1B3139"></div>앱이 만드는 화면</div>
+    <div class="lg"><div class="sw" style="background:#FFF1ED;border:1px solid #FFCFC2"></div>Databricks 기능</div>
+    <div class="lg"><svg width="26" height="10" viewBox="0 0 26 10"><path d="M0 5h18" stroke="#FF3621" stroke-width="1.6"/><path d="M17 1l6 4-6 4z" fill="#FF3621"/></svg>사용자 요청 흐름</div>
+    <div class="lg"><svg width="26" height="10" viewBox="0 0 26 10"><path d="M0 5h18" stroke="#1B3139" stroke-width="1.6"/><path d="M17 1l6 4-6 4z" fill="#1B3139"/></svg>운영 · 배치 흐름</div>
+    <div class="lg" style="color:#1B3139">배포: Declarative Automation Bundles</div>
+  </div>
+</div></div>
+</body>
+</html>
